@@ -1,0 +1,246 @@
+{
+  "dense-result": {
+    "records": 1055,
+    "dead": false,
+    "first_kill": 72,
+    "first_secret": 444,
+    "first_discharge": 65,
+    "last": [
+      662959,
+      1667988,
+      278,
+      16,
+      1,
+      24,
+      61
+    ],
+    "median_tiles": 1.52587890625e-05,
+    "max_tiles": 0.6864776626590645,
+    "first_forward_raw_x_error": 1,
+    "use444": [
+      2066860,
+      1468274,
+      182,
+      6,
+      1,
+      91,
+      24
+    ]
+  },
+  "r2-0": {
+    "records": 292,
+    "dead": true,
+    "first_kill": 115,
+    "first_secret": null,
+    "first_discharge": 65,
+    "last": [
+      2261591,
+      2495763,
+      114,
+      2,
+      0,
+      0,
+      13
+    ],
+    "median_tiles": 0.4486541748046875,
+    "max_tiles": 0.8120598180945482,
+    "first_forward_raw_x_error": 1,
+    "use444": null
+  },
+  "r2-1": {
+    "records": 912,
+    "dead": true,
+    "first_kill": 72,
+    "first_secret": 444,
+    "first_discharge": 65,
+    "last": [
+      771259,
+      1126502,
+      161,
+      12,
+      1,
+      0,
+      52
+    ],
+    "median_tiles": 3.411968959808029e-05,
+    "max_tiles": 0.6115417497601479,
+    "first_forward_raw_x_error": 1,
+    "use444": [
+      2066860,
+      1468274,
+      182,
+      6,
+      1,
+      41,
+      24
+    ]
+  },
+  "result-anchors0": {
+    "records": 1055,
+    "dead": false,
+    "first_kill": 72,
+    "first_secret": 444,
+    "first_discharge": 65,
+    "last": [
+      662959,
+      1667988,
+      278,
+      16,
+      1,
+      24,
+      61
+    ],
+    "median_tiles": 1.52587890625e-05,
+    "max_tiles": 0.6864776626590645,
+    "first_forward_raw_x_error": 1,
+    "use444": [
+      2066860,
+      1468274,
+      182,
+      6,
+      1,
+      91,
+      24
+    ]
+  },
+  "result-anchors1024": {
+    "records": 1055,
+    "dead": false,
+    "first_kill": 72,
+    "first_secret": 444,
+    "first_discharge": 65,
+    "last": [
+      662959,
+      1667988,
+      278,
+      16,
+      1,
+      24,
+      61
+    ],
+    "median_tiles": 3.411968959808029e-05,
+    "max_tiles": 0.6864776626590645,
+    "first_forward_raw_x_error": 1,
+    "use444": [
+      2066860,
+      1468274,
+      182,
+      6,
+      1,
+      91,
+      24
+    ]
+  },
+  "result-anchors128": {
+    "records": 1055,
+    "dead": false,
+    "first_kill": 72,
+    "first_secret": 444,
+    "first_discharge": 65,
+    "last": [
+      662959,
+      1667988,
+      278,
+      16,
+      1,
+      24,
+      61
+    ],
+    "median_tiles": 3.0517578125e-05,
+    "max_tiles": 0.6864776626590645,
+    "first_forward_raw_x_error": 1,
+    "use444": [
+      2066860,
+      1468274,
+      182,
+      6,
+      1,
+      91,
+      24
+    ]
+  },
+  "result-every2": {
+    "records": 802,
+    "dead": true,
+    "first_kill": 72,
+    "first_secret": 444,
+    "first_discharge": 65,
+    "last": [
+      1227740,
+      1008592,
+      293,
+      7,
+      1,
+      0,
+      36
+    ],
+    "median_tiles": 2.1579186437577746e-05,
+    "max_tiles": 0.5266571064815994,
+    "first_forward_raw_x_error": 1,
+    "use444": [
+      2066860,
+      1468274,
+      182,
+      5,
+      1,
+      98,
+      24
+    ]
+  },
+  "result-every3": {
+    "records": 802,
+    "dead": true,
+    "first_kill": 72,
+    "first_secret": 444,
+    "first_discharge": 65,
+    "last": [
+      1227740,
+      1008592,
+      293,
+      7,
+      1,
+      0,
+      36
+    ],
+    "median_tiles": 3.0517578125e-05,
+    "max_tiles": 0.6941877037874724,
+    "first_forward_raw_x_error": 1,
+    "use444": [
+      2066860,
+      1468274,
+      182,
+      5,
+      1,
+      98,
+      24
+    ]
+  },
+  "result-every4": {
+    "records": 912,
+    "dead": true,
+    "first_kill": 72,
+    "first_secret": 444,
+    "first_discharge": 65,
+    "last": [
+      771258,
+      1126501,
+      161,
+      12,
+      1,
+      0,
+      52
+    ],
+    "median_tiles": 2.1579186437577746e-05,
+    "max_tiles": 0.6115417497601479,
+    "first_forward_raw_x_error": 1,
+    "use444": [
+      2066860,
+      1468274,
+      182,
+      6,
+      1,
+      41,
+      24
+    ]
+  }
+}
