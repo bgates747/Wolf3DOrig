@@ -1,0 +1,26 @@
+{
+  "a": {
+    "bytes": 332074,
+    "sha256": "2a1013e89e24edb46421513558e440357eca4d699bd93a5b0c359b7f40418d1f",
+    "verified_calls": [
+      "w3d_vdplet_send_run",
+      "w3d_vdplet_wait_run",
+      "w3d_vdu_present",
+      "w3d_audio_wait_for_vdp_ingress",
+      "display_next_snapshot"
+    ]
+  },
+  "b": {
+    "bytes": 338098,
+    "sha256": "a2d1f938e5d00d16f7daf8deec109bbce7ec9374bcfc8c2b99574ef3c088dbc8",
+    "verified_calls": [
+      "display_acquire",
+      "w3d_vdplet_send_run",
+      "w3d_vdplet_wait_run",
+      "display_submit",
+      "display_next_snapshot",
+      "display_timestamp",
+      "display_close"
+    ]
+  }
+}

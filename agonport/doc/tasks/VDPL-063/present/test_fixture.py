@@ -196,3 +196,28 @@ def test_pixel_page_replay():
         display = PixelDisplay()
         play(display, direct)
         assert display.pages[display.front] == frames[-frame_size:]
+
+
+def test_delayed_stock_dma_and_wrong_submission_stamp():
+    import pytest
+
+    class LateStock(Display):
+        delayed = False
+
+        def request(self, data):
+            reply = super().request(data)
+            if data[6] == 8 and len(self.draws) == 1 and not self.delayed:
+                self.delayed = True
+                self.serial, self.time = 0xFFFFFFFE, 0xFFFFFFF0
+                return "VALUE", 0xFFFE
+            return reply
+
+    class WrongStamp(Display):
+        def request(self, data):
+            status, value = super().request(data)
+            return status, value ^ int(data[6] == 7)
+
+    display = LateStock()
+    assert len(play(display, False)) == 600 and display.delayed
+    with pytest.raises(ValueError, match="times disagree"):
+        play(WrongStamp(), True)

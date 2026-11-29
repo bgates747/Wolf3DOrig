@@ -30,6 +30,7 @@ def generate(direct):
     ld (display_output),hl
     ld hl,(wp_ticks)
     ld (display_last_input),hl
+    ld (display_frame_begin),hl
     call display_snapshot
     ld hl,display_rows
     ld de,display_last_serial
@@ -38,6 +39,11 @@ def generate(direct):
 """
         + ("    call display_open\n" if direct else "")
         + "    ; Empty 600-iteration",
+    )
+    insert("    ld de,wp_angles", "    ld de,display_angles")
+    insert(
+        "wp_next:\n",
+        "wp_next:\n    ld hl,(wp_ticks)\n    ld (display_frame_begin),hl\n",
     )
     if direct:
         insert(

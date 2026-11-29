@@ -42,7 +42,12 @@ def play(io, direct):
         return reply[1]
 
     def snapshot():
-        words = [expect(request(action), "VALUE") for action in (8, 9, 10, 11)]
+        initial = request(8)
+        while initial[0] == "BUSY":
+            initial = request(8)
+        words = [expect(initial, "VALUE")] + [
+            expect(request(action), "VALUE") for action in (9, 10, 11)
+        ]
         return words[0] | words[1] << 16, words[2] | words[3] << 16
 
     if io.info(29) != 1:

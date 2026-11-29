@@ -23,7 +23,40 @@ display_info_tag: dw 0
 display_info_end:
 display_call:
     ld (display_action),a
+    ; A lost latch must terminate the fixture even if POLL keeps returning VALUE.
+    ld hl,(wp_ticks)
+    ld de,(display_frame_begin)
+    or a
+    sbc hl,de
+    ld de,5000
+    or a
+    sbc hl,de
+    jp nc,wp_failed
     call w3d_shell_read_keyboard
+    ; Produce the next immutable scripted pose while transport is servicing a frame.
+    ld hl,(display_produced)
+    ld de,600
+    or a
+    sbc hl,de
+    jr nc,@poses_ready
+    add hl,de
+    inc hl
+    ld (display_produced),hl
+    dec hl
+    add hl,hl
+    push hl
+    ld de,wp_angles
+    add hl,de
+    ld c,(hl)
+    inc hl
+    ld b,(hl)
+    pop hl
+    ld de,display_angles
+    add hl,de
+    ld (hl),c
+    inc hl
+    ld (hl),b
+@poses_ready:
     ld hl,(wp_ticks)
     ld de,(display_last_input)
     ld (display_last_input),hl
@@ -78,6 +111,9 @@ display_zero:
 display_snapshot:
     call display_zero
     ld a,8
+    call display_retry_busy
+    call display_save_word
+    ld a,9
 @word:
     push af
     call display_call
@@ -116,6 +152,7 @@ display_frame_start: dl 0
 display_last_serial: ds 4
 display_last_input: dl 0
 display_max_gap: dl 0
+display_frame_begin: dl 0
 display_save_word:
     ld de,(display_output)
     ld a,l
@@ -241,6 +278,8 @@ display_close:
     call display_call
     jp c,wp_failed
     ret
+display_angles: ds 1200
+display_produced: dl 0
 display_output: dl 0
 display_session: dl 0
 display_page: dl 0
