@@ -214,8 +214,8 @@ project. You use it entirely at your own risk.
 This repository exists because understanding old machines—and making them do
 something delightfully unreasonable—is worthwhile in its own right.
 
-For all Olimex bench procedures, use the sole authoritative [bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
-
 ## Olimex bench procedures
 
-The sole authoritative reference is the [Olimex bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
+Use the [authoritative bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md). Wolf’s recurring named schema-3 UART jobs use the commissioned operator checkout and its [incremental staging instructions](/Agon/mystuff/olimex-bench/docs/operations/olimex-bench/AUTHORING.md#reuse-fixture-inputs-across-runs).
+
+Job generators should copy [Wolf’s project staging profile](tools/olimex-stage.json) into the manifest’s `incremental_stage` field. Assemble each deployment under `agonport/build/olimex/` and use the profile’s stable SD root and card-specific receipt across task directories. Keep result files separate from managed inputs. The profile reserves an identity for first provisioning under the operator’s normal card procedure. Previously frozen packets retain their original evidence. For a new booking, bind the current commissioned runner and production listener and repeat offline preflight.
