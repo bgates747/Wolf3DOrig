@@ -28,7 +28,7 @@ def replace_once(path, old, new):
     path.write_text(text.replace(old, new, 1))
 
 
-def build_module(output, rectangles):
+def prepare_module_source(output, rectangles):
     source = output / "candidate-source"
     source.mkdir()
     for path in PRODUCTION.iterdir():
@@ -65,6 +65,11 @@ def build_module(output, rectangles):
                  "    if (status == VDPL_OK && prepared_index >= 0)\n"
                  "        status = plot_prepared_weapon(host, prepared_index);\n"
                  "    if (status == VDPL_OK) mark_mirror_presented(g_module.mirror);")
+    return wrapper
+
+
+def build_module(output, rectangles):
+    wrapper = prepare_module_source(output, rectangles)
     spec = importlib.util.spec_from_file_location("module_builder", PRODUCTION / "build.py")
     builder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(builder)

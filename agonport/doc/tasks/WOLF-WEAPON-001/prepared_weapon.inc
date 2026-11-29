@@ -17,8 +17,12 @@ int prepared_weapon_index(const WorldMirror &world) {
 }
 
 int32_t plot_prepared_weapon(const vdplet_host_v1 *host, unsigned index) {
-    const vdplet_host_v1_1 *vdu = vdplet_vdu_host(host);
-    if (vdu == nullptr) return VDPL_E_ABI;
+#ifdef WOLF_TYPED_BITMAP_PLOTS
+    const auto *service = vdplet_bitmap_plots_host(host);
+#else
+    const auto *service = vdplet_vdu_host(host);
+#endif
+    if (service == nullptr) return VDPL_E_ABI;
     const PreparedWeapon &rect = kPreparedWeapons[index];
     const uint16_t id = kPreparedWeaponBase + index;
     const uint32_t bytes = uint32_t(rect.width) * rect.height;
@@ -29,7 +33,14 @@ int32_t plot_prepared_weapon(const vdplet_host_v1 *host, unsigned index) {
     status = host->buffer_release(host->context, backing.lease);
     if (status != VDPL_OK) return status;
     if (!valid) return VDPL_E_BUFFER;
+#ifdef WOLF_TYPED_BITMAP_PLOTS
+    const uint8_t plot[] = {uint8_t(id), uint8_t(id >> 8), rect.x, 0, rect.y, 0,
+                            0, 0, 0, 0};  // Both extents zero selects the entire crop.
+    static_assert(sizeof(plot) == VDPL_BITMAP_PLOT_BYTES);
+    return service->bitmap_plots(host->context, plot, sizeof(plot), 1);
+#else
     const uint8_t plot[] = {23, 27, 32, uint8_t(id), uint8_t(id >> 8),
                             23, 27, 3, rect.x, 0, rect.y, 0};
-    return vdu->vdu_submit(host->context, plot, sizeof(plot));
+    return service->vdu_submit(host->context, plot, sizeof(plot));
+#endif
 }
