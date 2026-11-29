@@ -1436,7 +1436,7 @@ w3d_collision_tile_clear:
     jr @clear
 @map_occupied:
     cp W3D_TILE_DOOR_MIN
-    jr c,@blocked
+    jr c,@wall_or_door
     cp W3D_TILE_DOOR_MAX+1
     jr nc,@blocked
     and W3D_TILE_DOOR_MASK
@@ -1453,8 +1453,14 @@ w3d_collision_tile_clear:
     call w3d_clip_bounds_overlap_door
     pop iy
     or a
-    jr nz,@blocked
+    jr nz,@wall_or_door
     jr @clear
+; Attract playback may cross a solid wall or valid door slab. Leave the
+; map intact so recorded Use presses still operate doors and pushwalls.
+@wall_or_door:
+    ld a,(w3d_demo_active)
+    or a
+    ret
 @invalid_named_door:
     pop iy
 @blocked:
