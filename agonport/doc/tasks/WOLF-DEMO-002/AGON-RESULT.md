@@ -1,0 +1,15 @@
+# First divergence in regular E1L1 demo playback
+
+The spawn and input bytes match. The first non-neutral input already moves the Agon player farther east. Stock input 2 is buttons 0, horizontal +1, forward −63. Stock applies four 70 Hz tics and moves 37,799 raw X units. Agon applies the same record across two 30 Hz updates. Each requests 22,050 units and moves exactly 22,050. Both games keep Y and facing unchanged. The resulting **6,301-unit difference is about 0.096 tile**. The accepted moves equal their requests on Agon, before the first Use or Fire. The stock movement equation gives 37,800 before its fixed-point projection, within one unit of the measured result.
+
+The port tracks the right average rate but gives each complete 30 Hz step to a single input. Two steps give that input the duration of 4⅔ original tics. Other inputs receive only one step (2⅓ tics). Over seven records, the clocks realign at exactly 28 original tics (12 port steps). The first six records carry different forward speeds, so under- and over-applying them need not cancel. On input 7 stock requests forward movement but stays put, while Agon advances another 8,750 units. At the shared 28-tic boundary stock X is 2,073,707 and Agon X is 2,088,362, a difference of 14,655 units (0.224 tile). This later difference includes contact behavior. The trace does not establish which stock collision check refused that move.
+
+The earliest mismatch is a difference in how long each control acts, with a one-unit fixed-point difference also visible. A steadily drifting clock, an early turn and a blocked first move are unnecessary to explain it. Later door, actor and shooting discrepancies remain open. The most direct next experiment would be a demo-only control path that applies exactly four original tics per record, then repeats this comparison before changing collision radii.
+
+## Capture
+
+On Oryx under headless Alexe with the pinned MOS and VDPlet releases, an appended eZ80 harness invoked the **accepted regular executable’s** demo selection, stock hard E1L1 package loader, player/world initialization and complete collision-enabled simulation step. All 38 actors were loaded. The harness changed only the initial jump in the original executable, buffered 24 successive steps and wrote poses.bin afterward. It bypassed menus, rendering and wall-clock pacing, silenced audio, and advanced a fixed step per call. The elapsed times above are simulation time. This is a diagnosis of simulation behavior, not a full-game FPS measurement. No production code was changed.
+
+Production executable SHA-256 `47fdb5736d6c6437915c098b97dbf5708c39cae4126229e6e974f1db8ef031ba`. Observed test executable `ced7d22b1210266e3c32faf72dfe1e2f901580173a47e16838a68b868239e7cc`. Level package `385c542409bfbbd64be6a5fd3ad18bab20187e67ed8d421b177971769d5ac42f`. Raw trace `bb7f3f704999c3897ef67c8798215994702a56f9d0c8ae2a79aa39cdbb91b1d1`. Both compiler and Oryx checkouts were released.
+
+[Trace harness](agon/trace.asm) · [Executable binding](agon/prepare.py) · [Raw trace](agon/poses.bin) · [Comparison](agon/compare.py) · [Stock reference](RESULT.md)
