@@ -41,9 +41,15 @@ def play(io, direct):
             raise ValueError(f"expected {status}, got {reply}")
         return reply[1]
 
+    def snapshot():
+        words = [expect(request(action), "VALUE") for action in (8, 9, 10, 11)]
+        return words[0] | words[1] << 16, words[2] | words[3] << 16
+
+    if io.info(29) != 1:
+        raise ValueError("presentation observations unsupported")
+    previous_serial, previous_time = snapshot()
+    observations = []
     if direct:
-        if io.info(29) != 1:
-            raise ValueError("presentation unsupported")
         epoch = expect(request(1), "VALUE")
         if not epoch:
             raise ValueError("invalid display epoch")
@@ -59,18 +65,34 @@ def play(io, direct):
         io.draw_and_release(sequence, angle)
         if not direct:
             io.c3_and_fence()
-            continue
-        reply = request(3, epoch, token, sequence)
-        while reply[0] == "BUSY":
+        else:
             reply = request(3, epoch, token, sequence)
-        expect(reply, "DONE")
-        previous = 0
-        while True:
-            bits = expect(request(4, epoch, token, sequence), "VALUE")
-            if bits not in (1, 3, 7) or bits & previous != previous:
-                raise ValueError("invalid cumulative progress")
-            if bits == 7:
-                break
-            previous = bits
+            while reply[0] == "BUSY":
+                reply = request(3, epoch, token, sequence)
+            expect(reply, "DONE")
+            previous = 0
+            while True:
+                bits = expect(request(4, epoch, token, sequence), "VALUE")
+                if bits not in (1, 3, 7) or bits & previous != previous:
+                    raise ValueError("invalid cumulative progress")
+                if bits == 7:
+                    break
+                previous = bits
+        serial, timestamp = snapshot()
+        while serial == previous_serial:
+            serial, timestamp = snapshot()
+        if (serial - previous_serial) & 0xFFFFFFFF != 1:
+            raise ValueError(f"missed display observation at frame {sequence}")
+        if direct:
+            low, high = [
+                expect(request(action, epoch, token, sequence), "VALUE")
+                for action in (6, 7)
+            ]
+            if timestamp != low | high << 16:
+                raise ValueError("submitted and common latch times disagree")
+        interval = (timestamp - previous_time) & 0xFFFFFFFF if sequence > 1 else None
+        observations.append((sequence, serial, timestamp, interval))
+        previous_serial, previous_time = serial, timestamp
     if direct:
         expect(request(5, epoch), "DONE")
+    return observations

@@ -46,6 +46,22 @@ class Display:
         assert tag == self.last_tag + 1
         self.last_tag = tag
         self.clock += 1
+        if 8 <= action <= 11:
+            assert epoch == token == seq == 0
+            if action == 8:
+                self.serial = (0xFFFFFFFE + len(self.latches)) & 0xFFFFFFFF
+                self.time = (
+                    0xFFFFFFF0 + (self.latches[-1][1] if self.latches else 0)
+                ) & 0xFFFFFFFF
+            return "VALUE", (
+                self.serial,
+                self.serial >> 16,
+                self.time,
+                self.time >> 16,
+            )[action - 8] & 0xFFFF
+        if action in (6, 7):
+            assert (epoch, seq, token) == (87, self.frame[0], self.frame[0] % 2 + 100)
+            return "VALUE", (self.time >> (16 * (action - 6))) & 0xFFFF
         if action == 1:
             assert (epoch, token, seq) == (0, 0, 0)
             return "VALUE", 87
@@ -85,12 +101,13 @@ def test_matched_presentation():
     expected = list(poses())
     for direct in (False, True):
         display = Display()
-        play(display, direct)
+        observations = play(display, direct)
         assert display.draws == [frame for frame, _ in display.latches] == expected
         assert display.frame == (600, 0)
         gaps = [b - a for a, b in pairwise(display.inputs)]
         intervals = [b[1] - a[1] for a, b in pairwise(display.latches)]
-        assert set(intervals) == ({10} if direct else {8})
+        assert set(intervals) == ({16} if direct else {12})
+        assert [row[3] for row in observations[1:]] == intervals
         assert max(gaps) == (3 if direct else 8)
         if direct:
             assert display.waits == [5] * 600
@@ -113,3 +130,69 @@ def test_acquire_busy_keeps_servicing_before_draw():
     assert display.attempts == 4
     assert display.inputs[:6] == list(range(6))
     assert len(display.draws) == len(display.latches) == 600
+
+
+def test_binary_log_and_missed_observations():
+    import struct
+    import pytest
+    from decode import decode
+
+    for direct in (False, True):
+        display = Display()
+        rows = play(display, direct)
+        data = bytearray(struct.pack("<II", 0xFFFFFFFE, 0xFFFFFFF0))
+        for _, serial, timestamp, _ in rows:
+            data.extend(struct.pack("<II", serial, timestamp))
+            if direct:
+                data.extend(struct.pack("<I", timestamp))
+                data.extend(bytes((1, 0, 0, 5, 0, 0)))
+        data.extend((3, 0, 0))
+        assert decode(data, direct) == (rows, [(1, 5)] * 600 if direct else [], 3)
+        data[8] ^= 1
+        with pytest.raises(ValueError, match="nonconsecutive"):
+            decode(data, direct)
+
+
+def test_pixel_page_replay():
+    import hashlib
+    from fixture import SCENE
+    import pytest
+
+    frame_size = 320 * 240
+    path = (
+        SCENE.parents[5]
+        / "WOLF-PERF-021/build/r01/candidate/host-results/frames600.bin"
+    )
+    if not path.exists():
+        pytest.skip("retained PERF-021 host pixel corpus absent")
+    frames = path.read_bytes()
+    assert (
+        hashlib.sha256(frames).hexdigest()
+        == "8f6c99ac8ba1c67c5139df9544a6b11cfe5d7f047d5206e274c93dcaf2c66c20"
+    )
+
+    class PixelDisplay(Display):
+        def __init__(self):
+            super().__init__()
+            self.pages = [bytearray(frame_size), bytearray(frame_size)]
+            self.front = 0
+
+        def draw_and_release(self, seq, angle):
+            super().draw_and_release(seq, angle)
+            page = self.owned[1] - 100 if self.owned else 1 - self.front
+            assert page != self.front
+            self.pages[page][:] = frames[(seq - 1) * frame_size : seq * frame_size]
+
+        def latch(self):
+            super().latch()
+            self.front = self.pending[1] - 100 if self.pending else 1 - self.front
+            seq = self.frame[0]
+            assert (
+                self.pages[self.front]
+                == frames[(seq - 1) * frame_size : seq * frame_size]
+            )
+
+    for direct in (False, True):
+        display = PixelDisplay()
+        play(display, direct)
+        assert display.pages[display.front] == frames[-frame_size:]
