@@ -1,0 +1,3 @@
+# E1L1 demo checkpoint experiment
+
+Use the verified 1,055-update DOSBox reference. Keep changes confined to an opt-in test executable and leave ordinary play intact. First test four-tic input batches and measure the errors with no correction. Then restore stock X/Y/facing at seven-record boundaries and immediately before action inputs. Compare requested corrections, first kill, first secret, survival and endpoint. Check whether combat resolves at the stock pose through the weapon animation. Record substitutions explicitly. Use actual Agon instructions offline first. Reserve physical testing if visual smoothness or execution on the target still needs confirmation. A correction must never manufacture a kill, damage, or successful Use.
