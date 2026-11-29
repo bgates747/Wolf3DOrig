@@ -1,0 +1,5 @@
+# Wolf nonblocking presentation fixture
+
+Run `.venv/bin/python -m pytest -q agonport/doc/tasks/VDPL-063/present/test_fixture.py` from the repository root. Both loops consume the recorded 600 sequence/angle pairs from actual95's fourth run. Each issues one draw per pose. The transport adapter supplies the common renderer with stock weapon plotting and releases drawing leases before submitting. The B loop encodes the tagged D8 operation 11 payload from VDPlet revision 0fb3ebf. Each request services input and simulation independently of drawable-page availability.
+
+The synthetic display delays latch and retirement, refuses an initial submission and tests page acquisition backpressure. The checks cover all 600 ordered frame identities, the final displayed pose, input service gaps, acceptance-to-retirement waits and latch intervals in model ticks. The model represents each displayed frame by sequence and heading. Pixel equality, timing on the display clock and actual maximum input gaps require a linked guest and the shared provider. The provider's common timestamp readout and build pins are pending. The host test does not measure FPS.
