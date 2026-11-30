@@ -3,13 +3,15 @@ from pathlib import Path
 
 root = Path.cwd()
 label = sys.argv[1]
+cycles = int(sys.argv[2]) if len(sys.argv) > 2 else 24000
+assert cycles in (12000,24000)
 out = root / label
 out.mkdir()
 os.chdir(out)
 stock = Path.home() / "Agon/mystuff/Wolf3dOrig/orig/data"
 shutil.copytree(stock, "data")
 Path("stock.conf").write_text(
-    "[sdl]\noutput=surface\n[dosbox]\nmachine=svga_s3\n[cpu]\ncore=normal\ncycles=fixed 24000\n[mixer]\nnosound=true\n[autoexec]\nmount c "
+    f"[sdl]\noutput=surface\n[dosbox]\nmachine=svga_s3\n[cpu]\ncore=normal\ncycles=fixed {cycles}\n[mixer]\nnosound=true\n[autoexec]\nmount c "
     + str(out / "data")
     + "\nc:\nWOLF3D.EXE\n"
 )

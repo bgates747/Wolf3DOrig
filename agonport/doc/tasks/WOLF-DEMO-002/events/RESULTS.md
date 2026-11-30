@@ -1,0 +1,11 @@
+# E1L1 combat and game-clock comparison
+
+The original DOS executable consumed 1,055 demo inputs, killed 16 enemies, opened the secret on input 444 and died on input 1,055. The two headless DOSBox timer runs on Oryx at 12,000 and 24,000 fixed cycles produced identical pose traces and sampled actor, health and ammunition states. Each update applied four stock simulation tics. This measures the simulation clock at demo boundaries. The debugger changes elapsed host time.
+
+The playable checkpoint guest on Alexe recorded 2,113 events with no overflow. It spent its first three rounds on the same inputs as DOS. On input 65 the DOS guard spawned at (39,61) was visible at screen x=143, exactly 24 pixels from center 119. The original requires a distance strictly below 24. It acquired no target. The port accepted the guard and reduced its health from 25 to 11. On input 72 stock selected the guard but its health remained 25. The port killed it. On input 79 stock killed the guard and the port acquired no target.
+
+The guard spawned at (29,30) is the first of the original's 16 kills missing from the port's kill log. DOS killed that guard on input 316. Across the port's whole run there were 39 shots, 15 actor damage calls and nine kills. The player took fatal hits on inputs 804, 926, 968 and 1,023, exhausting the remaining lives on the last one. The recorded exit reason was game over. A pose-only simulation does not reproduce these playable death and restart paths.
+
+These observations establish divergence in target eligibility even on a shared firing input. The clock difference alone does not explain the first miss. They do not isolate the contributions of projection, guard motion, prior input integration, or random draws to later misses. Alexe wall time is excluded from the hardware comparison.
+
+The stock event files retain the debugger observations, including the original timer and raw actor data. The derived timeline uses one-based input numbers. Its elapsed_tics field labels the end of the four-tic update. Events detected by comparing snapshots occurred between observations. The guest stores the zero-based input cursor, simulation step, and MOS tick alongside each event. The opt-in instrumented guest SHA-256 is 1f8612917f4163548652b722ea551a6fbd9502b277aacbaf1070a732b98bab6f.

@@ -28,6 +28,13 @@ def pose():
     ]
 
 
+events_enabled = Path("../stock_fields.py").exists()
+if events_enabled:
+    exec(Path("../stock_fields.py").read_text())
+    event_log = open("events.jsonl", "w", buffering=1)
+    sampled_clock = None
+
+
 def sample(after):
     global last
     if u16(ds + 0x9908) != 1:
@@ -35,6 +42,9 @@ def sample(after):
     cursor = ram + 16 * u16(ds + 0x9906) + u16(ds + 0x9904)
     end = ram + 16 * u16(ds + 0x9902) + u16(ds + 0x9900)
     offset = len(demo) - (end - cursor) - 3
+    if events_enabled:
+        event_log.write(json.dumps(dict(record=(offset-4)//3+1, phase="after" if after else "before",
+                                        timer_before_clamp=sampled_clock, **snapshot()))+"\n")
     if after:
         assert last and last["offset"] == offset
         last.update(
@@ -89,5 +99,20 @@ class Fetch(gdb.Breakpoint):
             return True
 
 
+class Timer(Fetch):
+    def stop(self):
+        global sampled_clock
+        sampled_clock = int.from_bytes(read(ds+0x9520,4), "little")
+        return False
+
+
 hooks = [Fetch(0xD919, False), Fetch(0xD94D, True)]
+if events_enabled:
+    groups = {"gun": [(0x12769,"discharge"), (0x1284c,"accepted_damage")],
+              "world": [(0x12094,"pickup_awarded"), (0x122a0,"blocked_full_vector")]}
+    group = Path.cwd().name.split("-")[0]
+    if group in groups:
+        hooks.extend(EventFetch(offset,name) for offset,name in groups[group])
+    else:
+        hooks.append(Timer(0xCCC3, False))
 gdb.execute("continue")
