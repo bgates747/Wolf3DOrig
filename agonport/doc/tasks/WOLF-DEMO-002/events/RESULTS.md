@@ -11,3 +11,9 @@ These observations establish divergence in target eligibility even on a shared f
 The stock event files retain the debugger observations, including the original timer and raw actor data. The derived timeline uses one-based input numbers. Its elapsed_tics field labels the end of the four-tic update. Events detected by comparing snapshots occurred between observations. The guest stores the zero-based input cursor, simulation step, and MOS tick alongside each event. The opt-in instrumented guest SHA-256 is 1f8612917f4163548652b722ea551a6fbd9502b277aacbaf1070a732b98bab6f.
 
 The two independent gun-probe runs produced byte-identical event streams at both DOSBox speeds. At inputs 308 and 316 stock selected and damaged the (29,30) guard on both shots. Alexe fired on both inputs and returned the no-target sentinel on each. The separate stock world-event run reproduced the same 1,055 poses, with 103 full-vector movement rejections (first on input 7) and 22 pickup awards (first on input 91).
+
+## Olimex result
+
+The same instrumented guest produced 2,113 complete events on production Extender v0.4.0. Compared record by record against Alexe, every event ID, outcome, input cursor, simulation step, pose, target, damage, HP and RNG index matched. Three fields differed somewhere in the trace: MOS tick and two projection scratch values (nx and left product). The first-to-last hardware event interval was 8,476 MOS ticks, versus 8,110 on Alexe. This interval includes playable simulation and rendering; it is not a frame-rate measurement.
+
+Olimex damaged the first guard on input 65 and killed him on 72. It fired on both 308 and 316 without acquiring the guard at (29,30). Game over occurred during input 1,023 after nine kills. The event log was retrieved before handback. The supervisor joined its children, verified responsive MOS, neutral input, offline listener, idle transfer and free serial handles. Scheduler check-in delivery was accepted.

@@ -25,4 +25,4 @@ Compare the ordinary collision-enabled E1L1 demo against the two matching stock 
 
 - WOLF-DEMO-002-07 [x] Captured the two stock clock settings and playable Alexe events. See the [event comparison](events/RESULTS.md).
 
-- WOLF-DEMO-002-08 [ ] Collect the Olimex event trace and compare target selection, damage and game over against stock. The packet passed offline preflight and the scheduler acknowledged the reservation.
+- WOLF-DEMO-002-08 [x] Collect the Olimex event trace and compare target selection, damage and game over against stock. Completed on hardware. See the [Olimex result](events/RESULTS.md#olimex-result).
