@@ -174,3 +174,34 @@ The workload is 600 indexed poses: first revolution indices 1..300, second
 render isolation; geometry, authored doors and statics are retained.
 
 For all Olimex bench procedures, use the sole authoritative [bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
+
+## Indexed subtasks
+
+- WOLF-PERF-001-01 [x] — Freeze E1L1 tile (34,36), centered stationary player,
+  no enemy spawns and a full 720-degree rotation over twenty seconds. Pin world
+  state, count and endpoint semantics. Historical fixture recovery is superseded
+  by the Author selection recorded in today's devlog.
+
+- WOLF-PERF-001-02 [x] — Inspect Rally's actual timer, recorder, completion and
+  diagnostic firmware code; freeze reusable boundaries, donor provenance and
+  matched-comparison limitations.
+
+- WOLF-PERF-001-03 [x] — Implement task-siloed deterministic CPU-capacity,
+  unpaced completed-frame and production-cadence modes using production owners.
+
+- WOLF-PERF-001-04 [x] — Adapt Rally timing and guest output; distinguish eZ80
+  compute/packing/submission/wait and ESP32 renderer/completion intervals;
+  validate clocks, instrumentation overhead and bounded sample storage.
+
+- WOLF-PERF-001-05 [x] — Qualify sequence/state, output integrity, failure
+  handling, timer restoration and finite emulator execution; preserve identities
+  and report emulator limitations separately.
+
+- WOLF-PERF-001-06 [x] — Prepare the physical package/runbook, then obtain the
+  applicable deployment/flash/run authority and collect real-hardware evidence.
+
+- WOLF-PERF-001-07 [x] — Report per-stage capacity, completed throughput,
+  production cadence distributions and a qualified Rally comparison with raw data.
+
+- WOLF-PERF-001-08 [ ] — Obtain Author acceptance, record disposition by ID in
+  the dated devlog, and close accepted work under the canonical TODO convention.

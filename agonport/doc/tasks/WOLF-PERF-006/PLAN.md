@@ -2,27 +2,33 @@
 
 ## Prioritized work
 
-- [x] WOLF-PERF-006-P01 — Compare exact current module under -O2 versus -Os.
+- WOLF-PERF-006-P01 [x] — Compare exact current module under -O2 versus -Os.
   Low implementation effort, uncertain potentially useful payoff. Same source,
   helpers, safety flags/runtime/scene. Close package/sections/stack/actual guest
   producer bindings before matched physical timing. Selected now.
-- [ ] WOLF-PERF-006-P02 — Qualify optimized division provider instead of fixed
+
+- WOLF-PERF-006-P02 [ ] — Qualify optimized division provider instead of fixed
   64-iteration helper. Moderate effort/potentially substantial gain; exact
   supported libraries, signed domains, final closure/relocations/stack first.
-- [ ] WOLF-PERF-006-P03 — Hoist remaining textured-pixel invariants where safe.
+
+- WOLF-PERF-006-P03 [ ] — Hoist remaining textured-pixel invariants where safe.
   Moderate effort/potentially substantial payoff. Extrapolates measured span
   improvement, not another measured result. Preserve masks/permutation/alpha/
   bytes/row lifetimes and inspect actual generated loops.
-- [ ] WOLF-PERF-006-P04 — Factor sprite-column occlusion decisions once per
+
+- WOLF-PERF-006-P04 [ ] — Factor sprite-column occlusion decisions once per
   column. Low/moderate effort, scene-dependent payoff. Preserve row locality,
   clipping/wall-wins-equality/transparency and bounded storage.
-- [ ] WOLF-PERF-006-P05 — Reduce repeated texture-group wall-column scans while
+
+- WOLF-PERF-006-P05 [ ] — Reduce repeated texture-group wall-column scans while
   retaining acquisition savings. Moderate effort/conditional payoff; exact
   borrowed-resource lifetime and output equivalence first.
-- [ ] WOLF-PERF-006-P06 — Compare quarter-wave versus full trig tables.
+
+- WOLF-PERF-006-P06 [ ] — Compare quarter-wave versus full trig tables.
   Moderate effort/likely smaller payoff and resident-data cost. Setup-only
   floating-point trig is not a hot-frame diagnosis.
-- [ ] WOLF-PERF-006-P07 — Study original wall-post/scaling/visibility techniques.
+
+- WOLF-PERF-006-P07 [ ] — Study original wall-post/scaling/visibility techniques.
   High effort/uncertain payoff; these already differed in bespoke, and literal
   x86 methods do not automatically suit Xtensa. Projection and sprite ties are
   behavior decisions, not covert performance edits.
@@ -51,3 +57,31 @@ all frozen inputs remain historical evidence, not current bench ownership.
 ## Build and execution boundaries
 
 For all Olimex bench procedures, use the sole authoritative [bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
+
+## Indexed subtasks
+
+- WOLF-PERF-006-01 [x] — Freeze task/support/finite run and reserve bench now.
+
+- WOLF-PERF-006-02 [x] — Prepare identical-source Os/O2 arms/exact bf7f control.
+
+- WOLF-PERF-006-03 [x] — Qualify host/actual code/provider/stack/package producers.
+
+- WOLF-PERF-006-04 [x] — Freeze qualified current-context kit and obtain grant.
+  [Ready kit](HARDWARE-READINESS-01.md):314pins,
+  requestab7af23bfd1a admitted actual69. First boot stopped before guest entry;
+  exact restoration/idle passed, lease held. [AMENDMENT-02](AMENDMENT-02.md)
+  separately freezes one same-comparison cohort under retained custody.
+
+- WOLF-PERF-006-05 [x] — Execute matched sixguest/sevenprobe hardware suite.
+  [Physical69 result](PHYSICAL69-RESULT.md):
+  same-source O2 draws32.4392ms versus36.7942ms Os (-11.84%); completed
+  fixture throughput27.8390 versus24.8329frames/s. No default adoption.
+
+- WOLF-PERF-006-06 [x] — Exact restore/idle handback; HOLD lease for Smith.
+  Full85f9 span independently matches, all actors stopped. Initially held for
+  Smith; later [released69](RELEASE69.md)
+  on his verified newer instruction for Extender's performance tranche.
+
+- WOLF-PERF-006-07 [x] — Publish/share results; release only on later direction.
+  af4d780 result delivered to Extender/VDPlet; all P01 work complete.
+  P01 production adoption remains separate. No hardware lease now held.

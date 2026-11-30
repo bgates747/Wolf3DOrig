@@ -72,3 +72,5 @@ The separately selected combined-vs-cyan comparison is qualified and frozen:
 no physical021 dispatch/result/default claim from offline readiness.
 
 For all Olimex bench procedures, use the sole authoritative [bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
+
+- WOLF-PERF-021-AUD01 [x] Actual91 was interrupted without a completed comparison. The later combined candidate was promoted under [WOLF-PROD-001](../WOLF-PROD-001/RESULT.md).

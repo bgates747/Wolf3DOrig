@@ -125,3 +125,79 @@ Smith's acceptance/disposition by immutable ID. This task-plan publication does
 not promote unreviewed runtime binaries, profiles or later implementation.
 
 For all Olimex bench procedures, use the sole authoritative [bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
+
+## Indexed subtasks
+
+- WOLF-PERF-003-10 [x] — Run Smith-requested Fab asset-loading comparison on
+  reserved Oryx; same guest/assets reach fixture entry in24.846s.
+  [Result](FAB-LOADING-RESULT.md); one pass,
+  host and VDP implementation both differ; original stall unresolved.
+
+- WOLF-PERF-003-11 [x] — Add visible fixture-loading breadcrumbs using the
+  game's existing loading-progress mechanism. Per-asset or per transmitted
+  data-chunk progress is acceptable; make ongoing loading apparent before the
+  rotation starts. Keep breadcrumbs outside measured benchmark intervals and
+  identify the transition into the animated fixture. r07 reconstructs stage
+  text and decimal completed count on both pages from one state; Fab flip
+  captures match exactly and actual total matches all470container records.
+  [Result](R07-RESULT.md); old evidence preserved.
+
+- WOLF-PERF-003-12 [x] — Resolve Smith's human-review scene/location mismatch.
+  A warmup omitted INIT_LEVEL/map binding, causing the solid-wall fallback.
+  r06 binds the map, passes Fab room/rotation visuals, and invalidates old A
+  comparison timings. [Result](R06-RESULT.md).
+
+- WOLF-PERF-003-13 [x] — Build the fourth combination: task-owned Fab native
+  production-VDPlet source bridge, explicitly distinct from Xtensa execution.
+  Exact package checked; contract checks and full600-pose/two-warmup run pass,
+  with clean load/unload, zero errors/residual leases and captured room output.
+
+- WOLF-PERF-003-14 [x] — Test all four combinations headlessly. Per Flexe
+  backend: if first run passes, run at least five trials; if first run fails,
+  retry it and retain both results. Report results to Smith for an interactive
+  comparison if the issue persists; do not launch a GUI on his behalf.
+  All12pass: Fab1/1 each, Flexe5/5 each;338retrieval hashes and actual timed
+  wire/pose checks pass. [Result](FOUR-WAY-RESULT.md).
+
+- WOLF-PERF-003-15 [x] — At the end of this arc, remind Smith: if emulator
+  issues persist, hand them to Flexe and move Wolf to other useful work.
+  Hardware is the game's primary target; emulator debugging must not become
+  an indefinite diversion. This reminder does not itself select new Flexe work.
+
+- WOLF-PERF-003-16 [ ] — Resolve the physical breadcrumb-fence setup abort.
+  Hardware01 preserved HUD28/total409, callback-abort14 and loading-error1;
+  no timing ran. Preserve ordering on both pages, instrument bounded waits for
+  the same pending setup reply, qualify a changed candidate and recognize early
+  setup returns in the runner. [Failure](HARDWARE-R01-RESULT.md).
+  Hardware03 reproduces HUD37/418: ten timeout returns across294MOS ticks,
+  phase1 afterC3; stray0x86 in serial, saved170086query intact. Root layer open.
+  [New evidence](HARDWARE-R03-RESULT.md).
+  [Diagnostic design](LOADING-DIAGNOSTIC-DESIGN.md)
+  led to [loading04](HARDWARE-LOADING-R04.md):
+  assembly/layout and five host checks pass; FIFOc5c0fb2067e2 PREPARING, actual
+  incoming native/tail bound after actual MechAgon43 release; diagnostic8270
+  private map/source reconciliation passes. Actual44 four loading-only passes,
+  zero timeouts; restored/released, but prior render-bearing failure unproven.
+  [Loading-only result](HARDWARE-LOADING-R04-RESULT.md).
+  Hardware09 retains this observer across actual matched render history:
+  all14loads470records/952fences/zero timeouts or recoveries pass under actual54.
+  Prior intermittent cause remains unresolved; successful loads are not a repair.
+
+- WOLF-PERF-003-17 [x] — Localize the missing FIRST native A warmup completion
+  before selecting another hardware cohort. Hardware02 fourth guest completed
+  loading470/timeout0 but captured no render completion, then held after its
+  existing240-MOS-tick timeout. No paced sample or B result. Preserve phase/
+  transport evidence; do not blindly replay or change measured wait semantics.
+  Source identifies retained recorder pointer/count after buffer deletion;
+  Exact native-control sanitizer regression reproduces refusal and passes six
+  corrected lifecycles; hardware03 A CPU/unpaced pass after fresh admission.
+  Subsequent loading abort originally prevented full600-to-next-warmup evidence;
+  actual54 now passes that physical transition twice in the complete cohort.
+  [Partial result](HARDWARE-R02-RESULT.md).
+
+- WOLF-PERF-003-18 [ ] — Investigate bespoke wall-column scratch allocation,
+  texture-copy and completion-call costs. Source confirms up to256 allocation
+  lifecycles/frame; double-buffer drawing is synchronous and explicit flush is
+  not a vsync wait. VDPlet already uses direct rows. Preserve the matched baseline;
+  profile before attributing cost, then qualify separately identified candidates.
+  [Source findings and staged proposal](WALL-RENDER-INVESTIGATION.md).

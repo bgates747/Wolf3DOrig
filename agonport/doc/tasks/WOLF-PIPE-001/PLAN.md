@@ -2,26 +2,32 @@
 
 ## Immutable subtasks
 
-- [x] WOLF-PIPE-001-01 — Consult Fsim and verify its exact current Agon source:
+- WOLF-PIPE-001-01 [x] — Consult Fsim and verify its exact current Agon source:
   producer/input/physics scheduling, pose staging/commit, render worker, output
   buffer ownership and VGA presentation. Distinguish bespoke, VDPlet and host
   implementations, and supported behavior from a proposed design.
-- [ ] WOLF-PIPE-001-02 — Review Wolf unit by unit against the target runtime
+
+- WOLF-PIPE-001-02 [ ] — Review Wolf unit by unit against the target runtime
   before coding. Record supported methods and explicit incompatibilities; do
   not silently replace unsupported services or threading with workarounds.
-- [ ] WOLF-PIPE-001-03 — Freeze the consumer/owner design, state ownership,
+
+- WOLF-PIPE-001-03 [ ] — Freeze the consumer/owner design, state ownership,
   presentation modes, elapsed-time semantics, finite qualification and resource
   requirements before implementation. Identify any required VDPlet-owner work.
-- [ ] WOLF-PIPE-001-04 — Implement and qualify the selected independently
+
+- WOLF-PIPE-001-04 [ ] — Implement and qualify the selected independently
   scheduled input/physics producer and newest-state publication path, once the
   pre-code support gate is resolved. Preserve gameplay speed and ordered events.
-- [ ] WOLF-PIPE-001-05 — Implement and qualify supported VDP receipt/staging,
+
+- WOLF-PIPE-001-05 [ ] — Implement and qualify supported VDP receipt/staging,
   coherent snapshot selection and rendering/presentation overlap. Retain the
   fastest measured renderer as the drawing reference; report buffering costs.
-- [ ] WOLF-PIPE-001-06 — Qualify uncapped and optional paced presentation with
+
+- WOLF-PIPE-001-06 [ ] — Qualify uncapped and optional paced presentation with
   input service independent in both. Measure completed draws, actual buffer
   changes/cadence, pose age and input service gaps separately, including overload.
-- [ ] WOLF-PIPE-001-07 — Publish matched results and a usable rotating-room
+
+- WOLF-PIPE-001-07 [ ] — Publish matched results and a usable rotating-room
   review fixture, with exact identities, resource bounds and honest visibility
   limits. Any physical work requires its own frozen finite suite, current owner
   bindings, actual checkout, exact restoration and clean handback.

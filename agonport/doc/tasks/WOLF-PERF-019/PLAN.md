@@ -50,3 +50,11 @@ full handback/release and the failed-cohort disposition are complete:
 no automatic replay or performance/default claim. Actual018 is unchanged.
 
 For all Olimex bench procedures, use the sole authoritative [bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
+
+## Indexed subtasks
+
+- WOLF-PERF-019-04 [ ] — Useful finite physical selection/current kit freeze.
+
+- WOLF-PERF-019-05 [ ] — Fresh run/preservation/exact restore/release/handoff.
+
+- WOLF-PERF-019-06 [ ] — Actual performance/resource result and limits.

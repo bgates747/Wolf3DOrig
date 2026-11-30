@@ -62,3 +62,26 @@ with advice requests that respect VDPL-032's actual scope. No peer build,
 implementation, run or protocol adoption is commissioned by sharing the review.
 
 For all Olimex bench procedures, use the sole authoritative [bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
+
+## Indexed subtasks
+
+- WOLF-REVIEW-001-01 [x] — Freeze and publish the review plan before review work.
+  Published `316c262`; frozen plan remains unchanged.
+
+- WOLF-REVIEW-001-02 [x] — Trace conversion choices through retained plans,
+  history, production source and source/ELF evidence.
+  [Evidence ledger](EVIDENCE.json) pins 24 inputs.
+
+- WOLF-REVIEW-001-03 [x] — Assess qualification failures and which checks
+  preserved correctness but missed work or performance divergence.
+
+- WOLF-REVIEW-001-04 [x] — Document pinned examples, detection methods,
+  separately testable corrections and focused SDK/runtime advice questions.
+  [Self-review](FINDINGS.md): six examples and
+  four advice questions; source audit only, no implementation or new timings.
+
+- WOLF-REVIEW-001-05 [x] — Share findings/questions with VDPlet and report
+  actual delivery and dispositions to Smith; preserve later advice separately.
+  [Delivery](DELIVERY.md): substantive mail
+  and immediate chat steering accepted. All four substantive advice answers now
+  [retained](ADVICE-RETURN.md); no new workload.

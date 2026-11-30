@@ -55,3 +55,13 @@ No established timing improvement: +0.438% pooled draw against3.134% control
 drift, ~30.06fps unchanged. Exact qualified arm retained; no automatic adoption.
 
 For all Olimex bench procedures, use the sole authoritative [bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
+
+## Indexed subtasks
+
+- WOLF-PERF-018-04 [x] — Canonical-room work census and useful finite physical freeze.
+
+- WOLF-PERF-018-05 [x] — Fresh normal grant, finite run, preservation/restoration/release.
+
+- WOLF-PERF-018-06 [x] — Publish physical costs/gains/limits, no automatic adoption.
+
+Disposition for 04–06: [actual87 comparison and clean release](RESULT87.md). The run established no timing gain.

@@ -5,16 +5,19 @@ qualified easier arms. This contract precedes any implementation. Running018
 and queued019 remain immutable; MechAgon first, Oryx down and normal compilation/
 actual exclusive bench admission remain. No physical cohort is selected here.
 
-- [x] WOLF-PERF-020-01 — Resolve the precise supported layout/source/order
+- WOLF-PERF-020-01 [x] — Resolve the precise supported layout/source/order
   domain with VDPlet source advice and independently inspect the current path.
-- [x] WOLF-PERF-020-02 — Count exact identical-height/resolved-ID/U contiguous
+
+- WOLF-PERF-020-02 [x] — Count exact identical-height/resolved-ID/U contiguous
   columns and clipped wall pixels in the canonical600-pose room using unchanged
   control raycast. Report setup/check overhead and opportunity, not speed.
-- [x] WOLF-PERF-020-03 — If source support and useful opportunity are established,
+
+- WOLF-PERF-020-03 [x] — If source support and useful opportunity are established,
   freeze an exact private fast-path admission predicate and independent fallback/
   alias/error/painter/resource oracle before implementing any span substitution.
   Otherwise dispose this candidate with concrete incompatibility/work evidence.
-- [x] WOLF-PERF-020-04 — Only after that freeze, implement and qualify one bounded
+
+- WOLF-PERF-020-04 [x] — Only after that freeze, implement and qualify one bounded
   candidate, exact target/code/stack/providers/actual producers. A later finite
   physical contract/current tuple/fresh grant is required for timing.
 

@@ -37,3 +37,33 @@ axis is selected. Full callee lifecycle, including explicit verified backup
 retirement and lost-reply uncertainty, is part of any reused runner.
 
 For all Olimex bench procedures, use the sole authoritative [bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
+
+## Indexed subtasks
+
+- WOLF-PERF-005-01 [x] — Freeze owned task and exact existing-row compatibility/
+  intended-work ledger before candidate code.
+
+- WOLF-PERF-005-02 [x] — Prepare task-owned bytewise span candidate only.
+
+- WOLF-PERF-005-03 [x] — Qualify exact control reproduction, host/oracle/lifecycle
+  and actual target byte-access/call/provider/package/stack gates under Pi FIFO.
+  [r02 result](R02-RESULT.md): exact54568control,
+  bf7f2bb0candidate,98727span/rectangle cases and600frames equal; native direct
+  loop removes calls while keeping byte accesses/MEMW; compiler271 released.
+
+- WOLF-PERF-005-04 [x] — Freeze current-context finite hardware kit before grant.
+  Corrected hardware02 pins277inputs and per-arm actual producers; new grant pending.
+
+- WOLF-PERF-005-05 [x] — Execute matched completed-work/resource physical arms.
+  [Actual67](PHYSICAL67-RESULT.md): all6guests/7probes,
+  draw68.3236→37.0105ms (-45.83%), completed13.9274→24.6949FPS; no default adoption.
+
+- WOLF-PERF-005-06 [x] — Exact restore/release/report and owner evidence return.
+  Actual67 clean release00:18:33UTC, full result7489671 delivered to VDPlet/
+  Extender; SD mounted, all target/compiler access stopped.
+
+- WOLF-PERF-005-07 [x] — Diagnose/preserve/restore stopped65 producer mismatch;
+  [result](PHYSICAL65-RESULT.md), no timing claim.
+
+- WOLF-PERF-005-08 [x] — Correct/qualify per-arm producer lengths and terminal
+  startup-return recognition under [amendment01](AMENDMENT-01.md), then freeze a fresh kit.

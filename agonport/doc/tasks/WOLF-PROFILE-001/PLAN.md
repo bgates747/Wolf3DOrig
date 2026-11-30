@@ -34,23 +34,28 @@ remains paused.
 
 ## Immutable subtasks
 
-- [x] WOLF-PROFILE-001-01 — Inspect the normal game loop, supported clocks,
+- WOLF-PROFILE-001-01 [x] — Inspect the normal game loop, supported clocks,
   renderer/reply/fence services, disk API, build options and HUD portrait path.
   Resolve unsupported timing/ownership methods before implementation.
-- [x] WOLF-PROFILE-001-02 — Freeze the compile-time switch, binary record format,
+
+- WOLF-PROFILE-001-02 [x] — Freeze the compile-time switch, binary record format,
   record-buffer memory budget, flush policy, measurement boundaries and error/
   overflow/exit behavior. Preserve gameplay time and exact component identities.
-- [x] WOLF-PROFILE-001-03 — Add optional normal-game timing and fixed-size RAM
+
+- WOLF-PROFILE-001-03 [x] — Add optional normal-game timing and fixed-size RAM
   recording. Link pose/frame IDs across input/physics, preparation, submission,
   remote drawing and presentation-fence completion where supported. Disabled
   builds omit instrumentation, recording storage and profiling disk operations.
-- [x] WOLF-PROFILE-001-04 — Add bounded periodic batch logging and BJ-portrait
+
+- WOLF-PROFILE-001-04 [x] — Add bounded periodic batch logging and BJ-portrait
   disk cue. Present the cue before I/O, retain it during the flush, and restore
   the face appropriate to current game state afterward, across both HUD pages.
-- [ ] WOLF-PROFILE-001-05 — Qualify normal/profiling builds, record joins, clock
+
+- WOLF-PROFILE-001-05 [ ] — Qualify normal/profiling builds, record joins, clock
   rollover, disk failures/full-card/overflow and stop/exit behavior. Verify
   indicator visibility, current-face restoration and independent game timing.
-- [ ] WOLF-PROFILE-001-06 — Publish a decoder/report and qualified full-game
+
+- WOLF-PROFILE-001-06 [ ] — Publish a decoder/report and qualified full-game
   review build. Keep real elapsed results and logging-excluded analysis distinct;
   physical testing requires its own finite freeze/current bindings/actual lease
   and exact restoration/handback. Leave the SD card mounted after deployment.

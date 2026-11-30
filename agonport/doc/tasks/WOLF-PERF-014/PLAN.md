@@ -21,3 +21,11 @@ must fit the actual nested target stack before dispatch. No assumption that
 helper source calls were all retained by the compiler or that the gain is large.
 
 For all Olimex bench procedures, use the sole authoritative [bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
+
+## Indexed subtasks
+
+- WOLF-PERF-014-04 [ ] — Freeze current finite uncapped hardware kit/admission.
+
+- WOLF-PERF-014-05 [ ] — Matched test, exact restoration/fullcleanup/release.
+
+- WOLF-PERF-014-06 [ ] — Publish/share actual findings and limits.

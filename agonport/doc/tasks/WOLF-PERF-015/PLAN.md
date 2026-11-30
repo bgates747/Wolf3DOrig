@@ -17,3 +17,11 @@ independent oracle; do not assume the compiler removes unused tables. Two setup
 calls/frame make CPU payoff likely small; footprint may be the useful outcome.
 
 For all Olimex bench procedures, use the sole authoritative [bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
+
+## Indexed subtasks
+
+- WOLF-PERF-015-04 [ ] — Target resource/producer and useful finite uncapped freeze.
+
+- WOLF-PERF-015-05 [ ] — Normal finite run/restore/cleanup/release.
+
+- WOLF-PERF-015-06 [ ] — Publish/share footprint and measured timing, including zero gain.

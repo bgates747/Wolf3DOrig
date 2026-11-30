@@ -77,18 +77,22 @@ physics pacing or enlarging maps is separate work.
 
 ## Investigation work and deliverables
 
-- [ ] VIEW-01 — Trace the original resize controls/projection lifecycle and
+- VIEW-01 [ ] — Trace the original resize controls/projection lifecycle and
   inventory every current fixed-size dependency, with source intervals.
-- [ ] VIEW-02 — Produce a pre-code compatibility/support ledger: projection
+
+- VIEW-02 [ ] — Produce a pre-code compatibility/support ledger: projection
   generation, controls/configuration, module protocol, buffer/row ownership,
   metadata/index widths, memory and stack limits. Mark concrete gaps explicitly.
-- [ ] VIEW-03 — Recommend supported dimension bounds, FOV/aspect-ratio policy,
+
+- VIEW-03 [ ] — Recommend supported dimension bounds, FOV/aspect-ratio policy,
   control interface, persistence and transactional frame-boundary resize design.
-- [ ] VIEW-04 — Estimate projection-generation work, resize latency, resident
+
+- VIEW-04 [ ] — Estimate projection-generation work, resize latency, resident
   memory, per-frame work and likely performance effects for smaller/current/
   larger views. Separate estimates from measurements and account for native
   scanout/presentation cadence independently of renderer time.
-- [ ] VIEW-05 — Propose a finite correctness/performance qualification plan and
+
+- VIEW-05 [ ] — Propose a finite correctness/performance qualification plan and
   implementation stages, then write REPORT.md and stop for Smith's discussion.
 
 The report must answer whether arbitrary sizes are practical with current

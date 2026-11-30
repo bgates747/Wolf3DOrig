@@ -1,5 +1,9 @@
 # Agent instructions
 
+## Task records
+
+Follow the [canonical task guide](/Agon/mystuff/agon-dev-env/codex/tasks.md) when starting or resuming work.
+
 ## Firmware defaults
 
 Follow [FIRMWARE.md](FIRMWARE.md) for all test/deployment preparation. Smith pins

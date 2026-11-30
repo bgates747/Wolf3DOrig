@@ -13,3 +13,9 @@ Each build has a new output directory, finite900s total/240s per-step bound,
 case without preserving its receipt and a separate corrected selection.
 
 For all Olimex bench procedures, use the sole authoritative [bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
+
+## Indexed subtasks
+
+- WOLF-PERF-013-07 [ ] — [Discuss keeping the reduced repeated work](REVISIT.md)
+  after Smith has slept, even without an FPS gain. Candidate/results retained;
+  weigh draw intervals, stack/code cost and concurrent-resource limits as well.

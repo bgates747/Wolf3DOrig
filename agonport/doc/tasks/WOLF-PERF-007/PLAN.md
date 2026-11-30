@@ -20,3 +20,24 @@ no Pi emulator diversion. Exact fixture/run selection, source/output/producer/
 resource freeze and current component admission precede physical dispatch.
 
 For all Olimex bench procedures, use the sole authoritative [bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
+
+## Indexed subtasks
+
+- WOLF-PERF-007-01 [x] — Pin original/O2 sources and original-method inventory.
+
+- WOLF-PERF-007-02 [x] — Close method/state/numerical compatibility gates.
+
+- WOLF-PERF-007-03 [x] — Freeze then implement original tangent/intercept path.
+  [First build](BUILD-RESULT.md) passes;
+  exact O2 control reproduced, original-method candidate c8f99354 packaged.
+  Deliberate geometry/image differences retained; no speed/default claim yet.
+
+- WOLF-PERF-007-04 [ ] — Qualify original geometry, target code/resources/producers.
+
+- WOLF-PERF-007-05 [x] — Freeze finite kit; normal fresh bench admission.
+
+- WOLF-PERF-007-06 [x] — Dispose stopped cohorts with exact restoration/release.
+
+- WOLF-PERF-007-07 [x] — Publish/share collected results and incomplete limits.
+
+- WOLF-PERF-007-08 [ ] — Resolve collection dependency before further confirmation.

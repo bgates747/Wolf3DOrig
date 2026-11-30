@@ -42,26 +42,32 @@ comparison candidates, not assignments to inspect or modify their projects.
 
 ## Review checklist and retained future boundaries
 
-- [x] WOLF-NUM-001-01 — Read the coordinator request/survey, prepare this task
+- WOLF-NUM-001-01 [x] — Read the coordinator request/survey, prepare this task
   and register it in TODO. Return path/ID and readiness, then stop.
-- [x] WOLF-NUM-001-02 — After Smith’s direct release, inventory exact current
+
+- WOLF-NUM-001-02 [x] — After Smith’s direct release, inventory exact current
   Wolf caller paths and retained controls: eZ80 simulation/input/pose producer,
   serialization, VDP decoding, view setup, trig, ray stepping, projection,
   texture increments and drawing. Record active versus unused helpers,
   build selection, source identity, table origin and evidence provenance.
-- [x] WOLF-NUM-001-03 — Reconcile existing correctness, code/data, stack,
+
+- WOLF-NUM-001-03 [x] — Reconcile existing correctness, code/data, stack,
   provider, hardware timing and visible-cadence records. Separate host/model
   coverage, actual native code and full hardware results; mark missing,
   interrupted, unmeasured or historical evidence explicitly.
-- [x] WOLF-NUM-001-04 — Trace representation and conversion boundaries by
+
+- WOLF-NUM-001-04 [x] — Trace representation and conversion boundaries by
   domain; answer the questions below without selecting a new format/kernel.
-- [x] WOLF-NUM-001-05 — Specify accuracy/range/overflow and generated-code
+
+- WOLF-NUM-001-05 [x] — Specify accuracy/range/overflow and generated-code
   evidence needed for a fair future comparison. Locate licences/attribution
   and original-method provenance before proposing any reuse/import.
-- [x] WOLF-NUM-001-06 — Propose a bounded matched processor/wire/caller
+
+- WOLF-NUM-001-06 [x] — Propose a bounded matched processor/wire/caller
   measurement plan and failure controls. No run or reservation is selected
   by this checklist; freeze any later selected experiment separately.
-- [ ] WOLF-NUM-001-07 — After Smith reviews this report, return the local
+
+- WOLF-NUM-001-07 [ ] — After Smith reviews this report, return the local
   ledger, evidence gaps and comparison proposal to the VDPL-037 coordinator
   for the central survey. Until then, hold the substantive return. Distinguish
   demonstrated facts, hypotheses and deferred work; no presumed winner.

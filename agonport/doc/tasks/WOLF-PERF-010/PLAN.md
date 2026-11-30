@@ -6,22 +6,26 @@ between the3D view and HUD. This supersedes omitting the fixture entirely: keep
 its purpose explicit whenever it is selected. Routine visible rotation reviews
 must not silently begin with this abort test.
 
-- [x] WOLF-PERF-010-01 — Freeze source/support/layout and timing-isolation ledger
+- WOLF-PERF-010-01 [x] — Freeze source/support/layout and timing-isolation ledger
   before code. Preserve actual75 stopped evidence; no in-flight test amendment.
-- [x] WOLF-PERF-010-02 — Prepare isolated copies of the actual static control
+
+- WOLF-PERF-010-02 [x] — Prepare isolated copies of the actual static control
   guests. Display STATIC TIMER TESTING ONLY in large capitals within y180–199,
   plus NO ROTATION EXPECTED in loading text. Repaint both pages using the existing
   authoritative loading-UI reconstruction. Replace the false rotation hint.
-- [x] WOLF-PERF-010-03 — Compile the banner path only into WP_MODE1 controls.
+
+- WOLF-PERF-010-03 [x] — Compile the banner path only into WP_MODE1 controls.
   Verify unchanged unpaced binaries and unchanged timer-abort/restore semantics.
   Use existing public buffer/bitmap operations, an owned private caption buffer,
   bounded byte payload, and explicit fenced resource retirement. No VDPlet, timer,
   rendering, physics, data-set or performance observer changes.
-- [x] WOLF-PERF-010-04 — Serial Pi assembly and meaningful exact-command/layout/
+
+- WOLF-PERF-010-04 [x] — Serial Pi assembly and meaningful exact-command/layout/
   resource-cleanup checks, then finite Fab visual proof on Oryx if available.
   Demonstrate label on both displayed buffers. No current75 test replay; hardware
   execution requires a later concrete qualified selection and normal checkout.
-- [x] WOLF-PERF-010-05 — Commit/push source, preview/evidence and limits; identify
+
+- WOLF-PERF-010-05 [x] — Commit/push source, preview/evidence and limits; identify
   the fixture's intended use separately from visible rotation/performance tests.
 
 Disposition: RESULT.md records four successful r02 actual assemblies, both timed
