@@ -256,3 +256,39 @@ candidate for -04 and -05. Keep faster physics as a separate comparison in
 -06. Publish timings and correctness with -07, including which stage limits
 the full-game result and which change actually improved it. Stop for review
 before changing a production default.
+
+### First Olimex baseline packet
+
+Smith approved the plan and asked to run the uncapped baseline with 30 Hz
+physics before changing the pipeline. Freeze
+`f3bfc139c348ab45b32b6be6c9e72498a10a30da` is pushed. The first
+packet uses the stock blocking C3 path and its normal VDP draw completion,
+with uncapped admission and ordinary collisions. It runs a light C3
+calibration at one flip request per two MOS ticks, followed by two
+opposite-order trace-off/trace-on pairs of the opening E1L1 demo. Startup
+warms through physics step 60 and the fixture stops at step 420. The
+scene retains normal render, weapon, HUD, palette and audio work. The
+separate room replay and pipeline comparisons remain open.
+
+The active shared provider already stores a changed-page serial and the
+most recent first-visible-row DMA timestamp. The guest reads a coherent
+pair outside each end of the window. The difference yields an aggregate
+visible rate independent of guest timing, without per-frame queries.
+This provider's stock C3 path does not expose the full sequence through
+that observer, so the baseline gives aggregate visible FPS and the raw
+endpoint pair. It does not claim a per-frame scanout cadence distribution.
+The instrumented module stores complete direct renderer CCOUNT spans in
+RAM and exports only after drain. Trace-off uses the same linked module,
+with its recorder disabled. The conversion uses the firmware's configured
+240 MHz CPU clock; raw cycles are retained.
+
+All five contract 1 packets passed the current shared manifest guard and
+commissioned offline preflight. Compiler generation 1468 completed the
+same guest/module build and linked packet/storage checks. The [decoder](baseline/score.py)
+passed test records for both clock/serial wrap, tag and extent checks.
+The guest SHA-256 is
+`67f9b7e31ed67960e46f1f0c19f2f4d8f67de993928eda8b9c9d1c38b2581742`
+and module SHA-256 is
+`2820e25732fa3a4d52f64d8a6e3a4c1f113336be1008c555637304ee43c45512`.
+Packet and eventual evidence are under
+`agonport/build/pipe-baseline-dec03/wolf-pipe-baseline-r01`.
