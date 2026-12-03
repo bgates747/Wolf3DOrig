@@ -13,7 +13,7 @@ guard=$here/../../VDPL-063/present/run_job.sh
 pin="$series/vdpl-manifest.json"
 order=$("$python" -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))["order"]))' "$series/series.json")
 mapfile -t labels <<< "$order"
-if [[ "${labels[*]}" != "light control-1 trace-1 trace-2 control-2" ]]; then
+if [[ "${labels[*]}" != "control-1 trace-1 trace-2 control-2" ]]; then
     echo "Unexpected frozen baseline order" >&2
     exit 1
 fi

@@ -26,6 +26,7 @@ def score(raw, case):
     require(len(raw) >= HEADER_BYTES and raw[:4] == b"RBP1", "Wrong baseline report header")
     require(raw[4:24] == bytes.fromhex(case["tag"]), "Wrong baseline invocation tag")
     initial_serial, initial_us, final_serial, final_us = struct.unpack_from("<IIII", raw, 24)
+    require(initial_serial != 0, "Start latch still points to the initial scanout page")
     first, last, draws, special, flips, raw_size = [u24(raw, i) for i in range(40, 58, 3)]
     pose = struct.unpack_from("<iiHH", raw, 58)
     require(len(raw) == HEADER_BYTES + raw_size, "Incomplete baseline report")

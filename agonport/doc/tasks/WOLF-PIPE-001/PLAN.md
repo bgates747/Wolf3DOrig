@@ -316,3 +316,30 @@ cadence with valid counts so the diagnostic survives the original anomaly.
 The follow-up packet lives in
 `agonport/build/pipe-baseline-dec03/wolf-pipe-light-attribution-r01`.
 No gameplay or production source changes are selected by this diagnostic.
+
+The focused follow-up resolved the 46-second result. The first report's
+start serial was **0**, with timestamp 24,872,645 µs. The scanout ISR stores
+a timestamp on the initial page and increments the serial only for a later
+page change. The first fixture's two warm C3s did not establish an observed
+page change at its start capture. The endpoint clock stayed anchored to
+initial scanout through setup. Its final serial was 600 at 70,984,660 µs.
+The new calibration started at serial 2 and 60,737,073 µs, and reached
+serial 602 at 70,784,569 µs. It observed all 600 changes at **59.7164/s**.
+Total host dispatch to post-run witness was 47.275 and 47.475 seconds,
+respectively. The same overall runtime and almost identical final VDP
+uptime support an old start timestamp, accounting for roughly 36 extra
+seconds in the first displayed interval. The evidence does not identify
+why the first warm commands failed to establish a page-change anchor.
+
+The two clocks in the corrected window recorded 1,200 MOS units over
+9,979 nominal PRT ms. C3 sender time summed to 16 ms across the 600
+calls, with a 1 ms maximum at timer resolution, and the post-loop drain
+and observation took 52 ms. Production app0 and CLI handback passed
+and the scheduler released the diagnostic slot.
+
+Require a nonzero start display serial in the gameplay scorer. Its
+ordinary warm-up reaches step 60 before taking the baseline, with multiple
+rendered pages. Use the exact original 30 Hz guest and renderer module
+for the four trace-off/on arms, with the successful light check retained
+as separate evidence. Reuse the managed root and stage the four-arm
+retry under a fresh receipt series. The gameplay pipeline is unchanged.
