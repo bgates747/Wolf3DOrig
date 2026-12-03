@@ -72,6 +72,18 @@ def score(raw, case):
     }
 
 
+def verify_return(run, cwd):
+    dispatch = json.loads((run / "dispatch-run.json").read_bytes())
+    require(dispatch["command"] == "RUN &040000", "Wrong guest launch")
+    require((run / "dispatch-run-mirror-witness.json").is_file(), "Missing MOS return witness")
+    raw = (run / "results/vdp-usb.bin").read_bytes().lower()
+    lines = [line.lstrip(b"\x0c") for line in re.split(rb"[\r\n]+", raw)]
+    prompt = (cwd + " *").encode().lower()
+    require(lines.count(b"wolfbase pass") == 1 and b"wolfbase fail" not in lines
+            and any(a == b"wolfbase pass" and b.startswith(prompt) for a,b in zip(lines, lines[1:])),
+            "Missing exact success and MOS prompt")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("series", type=Path)
@@ -81,15 +93,7 @@ def main():
     case = json.loads((args.series / "series.json").read_bytes())["cases"][args.label]
     evidence = args.evidence / args.label
     folder = evidence / f"run-{args.label}"
-    dispatch = json.loads((folder / "dispatch-run.json").read_bytes())
-    require(dispatch["command"] == "RUN &040000", "Wrong guest launch")
-    require((folder / "dispatch-run-mirror-witness.json").is_file(), "Missing MOS return witness")
-    raw = (folder / "results/vdp-usb.bin").read_bytes().lower()
-    lines = [line.lstrip(b"\x0c") for line in re.split(rb"[\r\n]+", raw)]
-    prompt = (case["cwd"] + " *").encode().lower()
-    require(lines.count(b"wolfbase pass") == 1 and b"wolfbase fail" not in lines
-            and any(a == b"wolfbase pass" and b.startswith(prompt) for a,b in zip(lines, lines[1:])),
-            "Missing exact success and MOS prompt")
+    verify_return(folder, case["cwd"])
     result = score((folder / "results/BASELINE.BIN").read_bytes(), case)
     if case["arm"] != 2 and args.label != "control-1":
         reference = json.loads((args.evidence / "control-1/score.json").read_bytes())

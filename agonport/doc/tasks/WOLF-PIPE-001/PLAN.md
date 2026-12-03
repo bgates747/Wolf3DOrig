@@ -292,3 +292,27 @@ and module SHA-256 is
 `2820e25732fa3a4d52f64d8a6e3a4c1f113336be1008c555637304ee43c45512`.
 Packet and eventual evidence are under
 `agonport/build/pipe-baseline-dec03/wolf-pipe-baseline-r01`.
+
+### Light calibration failure and attribution
+
+The first packet completed the light guest and returned to MOS. It recorded
+600 C3 submissions and 600 row-zero page changes over 46.112015 seconds
+(13.0118/s). Dispatch through the host's post-run witness took 47.275 seconds,
+which independently corroborates the long elapsed time. The acceptance check
+for more than 30 changes/s failed and the series stopped before gameplay.
+Smith authorized recovery and attribution before a fresh baseline. The
+original evidence is retained. Production app0 was restored and verified;
+the scheduler released the original slot after a clean handback.
+
+The original probe used the MOS clock to issue C3 every two units. The
+installed EMOS clock adds two units in its VBlank IRQ; the onboard RST 18
+route returns after UART byte submission, which can wait for CTS/TX. On the
+VDP, C3 queues the stock Canvas swap and waits for executor notification.
+Neither endpoint in the original record independently timestamps those
+boundaries. The focused follow-up on the same provider and light workload
+records MOS and nominal 1 ms PRT0 around each send and through the final fence
+and DMA snapshot. Readout is outside the loop. Its decoder accepts a slow
+cadence with valid counts so the diagnostic survives the original anomaly.
+The follow-up packet lives in
+`agonport/build/pipe-baseline-dec03/wolf-pipe-light-attribution-r01`.
+No gameplay or production source changes are selected by this diagnostic.

@@ -13,9 +13,14 @@ sys.path.insert(0, str(HERE.parents[1] / "VDPL-063"))
 from prepare_olimex_batch import pin, read, write
 
 CASES = {"light": 2, "control-1": 0, "trace-1": 1, "trace-2": 1, "control-2": 0}
+SERIES = {
+    "initial": CASES,
+    "light-attribution": {"light-attribution": 2},
+    "gameplay": {name: arm for name, arm in CASES.items() if arm != 2},
+}
 
 
-def prepare(output, template, manifest, guest, module, config):
+def prepare(output, template, manifest, guest, module, config, sequence):
     output.mkdir()
     (output / "vdpl-manifest.json").write_bytes(manifest.read_bytes())
     source = read(template)
@@ -24,7 +29,7 @@ def prepare(output, template, manifest, guest, module, config):
         raise ValueError("Missing current commissioned startup digest")
     guest_pin, module_pin = pin(guest), pin(module)
     cases = {}
-    for label, arm in CASES.items():
+    for label, arm in SERIES[sequence].items():
         job = deepcopy(source)
         fixture, = job["fixtures"]
         cwd = fixture["cwd"]
@@ -49,4 +54,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for path in ("output", "template", "manifest", "guest", "module", "config"):
         parser.add_argument(path, type=Path)
+    parser.add_argument("--sequence", choices=SERIES, default="initial")
     prepare(**vars(parser.parse_args()))
