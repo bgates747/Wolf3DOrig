@@ -67,4 +67,42 @@ adoption and the physical scanout comparison are separate decisions.
 
 - WOLF-WEAPON-001-04 [x] Qualified ordinary plotting of the prepared crops against full-frame references on Alexe. See [results](RESULT.md).
 
-- WOLF-WEAPON-001-05 [ ] Obtain a completed uncapped native comparison of dynamic weapon drawing and ordinary cropped plotting. The VDPL-063 stock/direct comparison used prepared crops in both arms.
+- WOLF-WEAPON-001-05 [x] Completed the uncapped Olimex comparison with blocking presentation in both arms. Ordinary cropped plotting improved completed presentation from 21.32 to 24.63 FPS. [Olimex result](../VDPL-063/WOLF-OLIMEX.md#olimex-results)
+
+## Full-game nonblocking presentation
+
+Smith asked to try nonblocking presentation in the full-game weapon
+fixture. Wolf owns the guest, scoring and Olimex test. Use the same E1L1
+demo input, collision-bypass timing setup, 30 Hz simulation, uncapped
+render admission, weapon assets and renderer modules as the completed
+weapon test. Run fresh blocking controls alongside the nonblocking
+variants so firmware, guest instrumentation and test conditions match.
+Cover both the per-frame scaler and the pre-scaled ordinary bitmap plot.
+The 600-pose rotating-room result remains the separate scripted reference.
+[Completed full-game and room runs](../VDPL-063/WOLF-OLIMEX.md#olimex-results)
+
+- WOLF-WEAPON-001-06 [ ] Prepare the fixture-only presentation change.
+  Keep C3 plus the ordered fence in the controls. In the nonblocking
+  variant, acquire a writable page before normal gameplay drawing,
+  submit it after draw completion and lease release, and service the
+  ordinary input, simulation and audio loop while the old display page
+  retires. Use the existing two-page, one-pending contract.
+  [Presentation wire contract](/Agon/mystuff/agon-vdplet/docs/tasks/VDPL-063/NONBLOCKING-PRESENT.md)
+
+- WOLF-WEAPON-001-07 [ ] Qualify the assembled guests offline. Test pending
+  retirement, writable-page refusal, repeated polls, final drain and MOS
+  exit. Check ownership at any startup, special effect, or mode change
+  that performs its own drawing or flip. Preserve those transitions and
+  use matching rules in both arms. Keep successful completion at 1,152
+  demo records and 1,975 simulation steps with the same final pose and
+  kills. Record any difference before interpreting FPS.
+
+- WOLF-WEAPON-001-08 [ ] Freeze the matched Olimex packets and run the
+  four full-game combinations. Use the current approved shared firmware
+  in every arm and record the actual manifest through guarded preflight.
+  Reuse Wolf's staged inputs. Measure completed gameplay frames, common
+  latch intervals, page waits and maximum input-service gap. Report
+  whole-run and logging-excluded rates with their boundaries. Verify
+  restore and handback, check in and publish the results.
+  [Shared target](/Agon/mystuff/agon-vdplet/docs/DEV-TARGET.md)
+  [Olimex bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md)

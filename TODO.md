@@ -14,7 +14,7 @@
 
 - [WOLF-DEMO-001 · Try a hardware sprite for the Demo label](agonport/doc/tasks/WOLF-DEMO-001/PLAN.md)
 
-- [WOLF-WEAPON-001 · Investigate pre-scaling the weapon and hand](agonport/doc/tasks/WOLF-WEAPON-001/PLAN.md)
+- [WOLF-WEAPON-001 · Weapon drawing and full-game nonblocking presentation](agonport/doc/tasks/WOLF-WEAPON-001/PLAN.md)
 
 - [WOLF-SCALE-001 · Compare Rally’s bitmap sampler with Wolf’s renderer](agonport/doc/tasks/WOLF-SCALE-001/PLAN.md)
 

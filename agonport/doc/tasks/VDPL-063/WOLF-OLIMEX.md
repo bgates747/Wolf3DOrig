@@ -107,3 +107,7 @@ verified the recovery handback. The completed series reused
 1,790,889 fixture bytes and 1,171,664 firmware bytes. The second
 typed arm reused the executable, assets and module and uploaded
 only a new 20-byte run tag.
+
+Smith requested a follow-up on nonblocking presentation in the full-game
+weapon workload. The owning plan records the comparison and its checks.
+[Full-game nonblocking presentation](../WOLF-WEAPON-001/PLAN.md#full-game-nonblocking-presentation)
