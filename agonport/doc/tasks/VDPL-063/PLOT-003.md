@@ -1,6 +1,16 @@
 # Wolf resident bitmap timing fixture
 
-The four Wolf fixtures are ready for VDPlet's Olimex comparison. Stock VDU plotting runs first and last. Typed bitmap plotting runs in the middle two slots. Both paths use the same full-game eZ80 binary, all 20 prepared weapon crops, the first E1L1 attract recording and the same firmware. Physical FPS and frame intervals are pending. [Frozen measurement plan](/Agon/mystuff/agon-vdplet/docs/tasks/VDPL-063/BITMAP-OLIMEX.md) · [Earlier pixel and loader checks](PLOT-002.md)
+The next stock-versus-typed test uses shared provider `5cd90c56`.
+Wolf's typed arm requires the ABI 1.10 foreground bitmap callback,
+capability `0x2000`, and INFO 28 reporting a capacity of 16 ordered
+10-byte records. Both arms use the same provider.
+[Current Olimex comparison](WOLF-OLIMEX.md) · [Provisional target](../../../../FIRMWARE.md)
+
+The historical handoff below pins the original four-slot Olimex fixture.
+Stock VDU plotting runs first and last. Typed bitmap plotting runs in the
+middle two slots. Both paths use the same full-game eZ80 binary, all 20
+prepared weapon crops, the first E1L1 attract recording and the same firmware.
+[Frozen measurement plan](/Agon/mystuff/agon-vdplet/docs/tasks/VDPL-063/BITMAP-OLIMEX.md) · [Earlier pixel and loader checks](PLOT-002.md) · [Recorded result](PLOT-004.md)
 
 ## Handoff
 

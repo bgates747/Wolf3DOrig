@@ -1,5 +1,29 @@
 # Pinned firmware for Wolf testing and deployment
 
+## Provisional VDPL development target
+
+Smith directed all active VDPL development tests to use the shared provider
+on November 30, 2026. Use
+`/Agon/mystuff/agon-vdplet/build/dev-target/firmware.bin` and the SDK in
+that directory. Verify the root manifest before preparing a run. The app
+is 1,171,664 bytes with SHA-256
+`5cd90c56d2daf95c990b2f9a26ccdc7b59d7f6f7ddca711ae3d780755329fe8e`.
+The snapshot provides foreground ABI 1.10 bitmap plots and ABI 1.11
+Canvas, plus Owner Demand ABI 1.8 with shared services v3.
+Candidate source changes belong in a private workspace
+for review with VDPlet. Existing hardware approvals and bench custody apply.
+[Shared target record](/Agon/mystuff/agon-vdplet/docs/DEV-TARGET.md)
+
+The Wolf presentation and weapon comparisons use this provisional pin.
+The typed weapon plot arm requires capability `0x2000` with INFO 28
+reporting 16. The production release guidance below applies to release
+deployments. Olimex SD provisioning of a versioned development default is
+deferred.
+[Presentation fixture](agonport/doc/tasks/VDPL-063/present/README.md)
+[Bitmap fixture](agonport/doc/tasks/VDPL-063/PLOT-003.md)
+
+## Release firmware
+
 Smith's November 8, 2026 instruction applies until he changes it. Read this
 before preparing any test, emulator profile, SD payload or scheduling request.
 

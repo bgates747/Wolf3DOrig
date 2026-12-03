@@ -1,0 +1,64 @@
+{
+  "status": "sole provisional VDPL test target",
+  "published_directory": "/Agon/mystuff/agon-vdplet/build/dev-target",
+  "firmware_source": "firmware-src",
+  "provider_recipe_revision": "73ff11fee65d4a3d217889331527a743978350cd",
+  "provider_qualification_revision": "e4f418d53288eddc8e1b099de1a9eee5ff092f0c",
+  "sdk": {
+    "path": "sdk",
+    "revision": "0851e171cebe727f5a27ac1e1680f4e19e1441fe"
+  },
+  "abi": {
+    "fore": [
+      "ABI 1.10",
+      "ABI 1.11"
+    ],
+    "owner": "ABI 1.8 Owner Demand, shared services v3",
+    "owner_bytes": 88,
+    "page_offset": 80,
+    "trace_callback": false,
+    "bitmap_plots": {
+      "version": "1.10",
+      "capabilities": "0x211f",
+      "table_bytes": 88,
+      "callback_offset": 84,
+      "callback_address": "0x400f9680"
+    },
+    "bitmap_plots_max": 16,
+    "present_version": 1,
+    "present_wire_operation": 11
+  },
+  "artifacts": {
+    "firmware.bin": {
+      "bytes": 1171664,
+      "sha256": "5cd90c56d2daf95c990b2f9a26ccdc7b59d7f6f7ddca711ae3d780755329fe8e"
+    },
+    "firmware.elf": {
+      "bytes": 25932744,
+      "sha256": "8aa2799da289f19b0a8024643011c77cab68acb394540459b588aa5b44d1291c"
+    },
+    "firmware.map": {
+      "bytes": 18082598,
+      "sha256": "2923f80b978e7f3ae835b27d1b0c3ff2d2c4df87b22b0702f3f4de9e7540ccf4"
+    },
+    "partitions.bin": {
+      "bytes": 3072,
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+    },
+    "bootloader.bin": {
+      "bytes": 18992,
+      "sha256": "f2dfacdea6ae72d0aeeb7c30e525c4c6fc768a041849feac694cbb2ee2224448"
+    },
+    "f060-demand.vfp": {
+      "bytes": 67140,
+      "sha256": "92246245cfe2aedba40b45621eabdd1b94425aecda9ca8e68cf060896fce7b60"
+    }
+  },
+  "selected_app": "firmware.bin",
+  "inventory": {
+    "path": "files.sha256",
+    "files": 5286,
+    "sha256": "a671b12893c6ad9951562d4b20ba927ebfedc0037b40d41bbeaf846cbb2ad624"
+  },
+  "selection_record": "e4f418d53288eddc8e1b099de1a9eee5ff092f0c"
+}

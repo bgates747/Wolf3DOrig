@@ -42,6 +42,18 @@ def example(directory, label):
 
 
 class WeaponScores(unittest.TestCase):
+    def test_mirror_off_dispatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, case = example(Path(tmp), ORDER[0])
+            transcript = folder / "vdp-usb.bin"
+            transcript.write_bytes(transcript.read_bytes().replace(b"RUN &040000", b""))
+            (folder.parent / "dispatch-run.json").write_text('{"command":"RUN &040000"}')
+            witness = folder.parent / "dispatch-run-mirror-witness.json"
+            with self.assertRaisesRegex(ValueError, "post-RUN MOS witness"):
+                score_arm(folder, case, mirror_off=True)
+            witness.write_text('{"command":"VDU 65 13 10"}')
+            self.assertEqual(score_arm(folder, case, mirror_off=True)["completed_presentations"], 8)
+
     def test_rates_and_order(self):
         with tempfile.TemporaryDirectory() as tmp:
             arms = {name:score_arm(*example(Path(tmp), name)) for name in ORDER}

@@ -21,16 +21,22 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
-def verify_return(transcript, cwd):
+def verify_return(transcript, cwd, *, mirror_off=False):
     prompt = (cwd + " *").encode().lower()
     lines = re.split(rb"[\r\n]+", transcript.lower())
     command = b"run &040000"
     starts = [n for n, line in enumerate(lines) if line in (command, prompt + command)]
-    require(len(starts) == 1, "Missing or repeated RUN in this directory")
+    if mirror_off:
+        require(not starts, "Unexpected mirrored RUN in this arm")
+        starts = [-1]
+    else:
+        require(len(starts) == 1, "Missing or repeated RUN in this directory")
     for n in range(starts[0] + 1, len(lines)):
         line = lines[n].lstrip(b"\x0c")
         require(not line.startswith(b"wolfplot fail"), "Guest reported FAIL")
         if line.startswith(prompt):
+            if mirror_off and (not n or lines[n-1].lstrip(b"\x0c") != b"wolfplot pass"):
+                continue  # CLI before the command or after the return witness.
             require(n > starts[0]+1 and lines[n-1].lstrip(b"\x0c") == b"wolfplot pass",
                     "MOS returned without the exact PASS marker")
             return
@@ -44,9 +50,14 @@ def intervals(samples):
             "histogram_ms": dict(sorted(Counter(samples).items()))}
 
 
-def score_arm(folder, case):
+def score_arm(folder, case, *, mirror_off=False):
     log = (folder / "vdp-usb.bin").read_bytes()
-    verify_return(log, case["cwd"])
+    if mirror_off:
+        dispatch = json.loads((folder.parent / "dispatch-run.json").read_text())
+        require(dispatch["command"] == "RUN &040000", "Missing the guarded RUN dispatch")
+        require((folder.parent / "dispatch-run-mirror-witness.json").is_file(),
+                "Missing the runner's post-RUN MOS witness")
+    verify_return(log, case["cwd"], mirror_off=mirror_off)
     seal = (folder / "WOLFEND.BIN").read_bytes()
     profile = (folder / "WOLFPROF.BIN").read_bytes()
     tag = bytes.fromhex(case["tag"])
