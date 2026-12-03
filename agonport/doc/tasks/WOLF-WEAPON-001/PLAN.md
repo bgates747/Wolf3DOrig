@@ -119,9 +119,9 @@ owner through retirement. Both presentation paths sample the same
 row-zero latch observer. The added tagged traffic contributes to the
 measured timing, so the earlier two-arm FPS is a separate reference.
 
-Compiler lease 1464 assembled the guest and verified the linked request
+Compiler lease 1466 assembled the guest and verified the linked request
 bytes, package and record storage, and reserved RAM bound. Guest SHA-256
-`9153ac9d9c273c386fe52040f0e06b02cdb695253e95aa145bea14d0c7d68744`.
+`15eee3468ca251da17f62800ffc3152c435c0675f3cdf91cc42d6fb48756ec4c`.
 Six retained offline presentation tests passed, including busy admission,
 delayed retirement and the final displayed frame in the model. The
 [decoder](nonblocking/score.py) joined synthetic latches to both retained
@@ -130,7 +130,7 @@ execution with this guest remains part of the physical run.
 
 All four contract 1 packets passed current commissioned preflight and
 the shared target guard. Their host evidence is under
-`agonport/build/weapon-present-r01/wolf-weapon-nbp-r01`. Each independent
+`agonport/build/weapon-present-r01/wolf-weapon-nbp-r02`. Each independent
 preview reused 73 of 76 staged files. Actual staging reuses the common
 guest after the first arm. The run order is scaled/blocking,
 cropped/blocking, cropped/nonblocking, scaled/nonblocking.

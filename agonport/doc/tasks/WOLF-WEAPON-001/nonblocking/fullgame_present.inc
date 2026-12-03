@@ -112,6 +112,14 @@ nb_prepare_frame:
     ld a,(phys_tag+19)
     bit 1,a
     jr z,@ready
+    ld a,(nb_waiting_acquire)
+    or a
+    jr nz,@open_or_acquire
+    inc a
+    ld (nb_waiting_acquire),a
+    ld hl,(wp_ticks)
+    ld (nb_acquire_start),hl
+@open_or_acquire:
     ld hl,(nb_epoch)
     ld a,h
     or l
@@ -146,31 +154,18 @@ nb_prepare_frame:
     ld hl,(nb_busy_count)
     inc hl
     ld (nb_busy_count),hl
-    ld a,(nb_waiting_acquire)
-    or a
-    jr nz,@check_time
-    inc a
-    ld (nb_waiting_acquire),a
-    ld hl,(wp_ticks)
-    ld (nb_acquire_start),hl
-@check_time:
     ld de,(nb_acquire_start)
     call nb_elapsed_before_limit
     ret c
     jp nb_fail
 
 nb_acquire_elapsed:
-    ld hl,0
-    ld a,(nb_waiting_acquire)
-    or a
-    jr z,@store
     xor a
     ld (nb_waiting_acquire),a
     ld hl,(wp_ticks)
     ld de,(nb_acquire_start)
     or a
     sbc hl,de
-@store:
     ld (nb_acquire_wait),hl
     ret
 

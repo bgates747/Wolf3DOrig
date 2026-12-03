@@ -57,8 +57,7 @@ def prepare(original, destination):
     W3D_PROFILE_CALL w3d_profile_game_close""")
     # Choose the already-supported direct SFX transport in all arms. A
     # buffered command is a conflicting legacy VDU operation while pending.
-    replace(main, "    call w3d_audio_install_available_command_buffers\n", """
-    call w3d_audio_install_available_command_buffers
+    replace(main, "@audio_commands_installed:\n", """@audio_commands_installed:
     ld a,W3D_AUDIO_TRANSPORT_DIRECT
     call w3d_audio_select_transport
 """)
