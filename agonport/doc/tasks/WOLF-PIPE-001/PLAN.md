@@ -73,3 +73,186 @@ and explicit VDPlet gaps. Wolf's own unit-by-unit target-support review remains
 pending; Fsim's bespoke worker is not a drop-in generic VDPlet service.
 
 For all Olimex bench procedures, use the sole authoritative [bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md).
+
+## Uncapped rendering and responsive physics
+
+**Status.** Smith requested this plan on December 3, 2026. Wolf owns the
+fixture, pipeline and physics experiments. This is the proposed execution
+order for the open subtasks above. Review and freeze it before implementation.
+Actual firmware changes and hardware execution follow their existing approvals
+and ownership. The separate optimization goal remains paused.
+
+**Outcome.** Establish how fast the complete renderer draws on Olimex, how
+much of that capacity reaches the display, and which work must get faster to
+raise visible FPS. Then test whether the game can start the next draw sooner
+by preparing it while presentation is pending. Evaluate faster physics
+independently so its effect on input response and render throughput is visible.
+
+### What the current runs established
+
+- The production gameplay source consumes four ticks of the nominal 120 Hz
+  MOS clock per physics step, **30 Hz**, and normally admits new renders
+  when the world is dirty and the simulation is caught up. The prior uncapped
+  weapon fixture bypassed the dirty-world render gate and kept the 30 Hz
+  simulation. It still serialized the next draw behind completion and
+  presentation of the current one. Keep these limits distinct when binding
+  the baseline. [Simulation](/Agon/mystuff/Wolf3dOrig/src/asm/wolf3d/src/wolf3d_motion.inc#L30)
+  · [Gameplay loop](/Agon/mystuff/Wolf3dOrig/src/asm/wolf3d/src/wolf3d.asm#L1259)
+  · [Existing uncapped fixture](../WOLF-WEAPON-001/fullgame.py)
+- With cropped weapons and blocking presentation, the earlier run completed
+  24.63 FPS. The four-arm follow-up completed 19.05 FPS with the same module
+  and timed the changed-page observer through four synchronous requests in
+  the frame loop. On ordinary frames excluding log cues, mean prepare through
+  render completion stayed near 28 ms, while completion through the fence
+  grew from 8.6 to 19.8 ms. That interval includes waiting for latching and
+  reading the observer. It cannot attribute the added time to one of those
+  operations. Remove the observer from the critical path before using FPS to
+  rank rendering changes. [Matched results](../WOLF-WEAPON-001/PLAN.md#full-game-results-on-olimex)
+- Keep the deterministic measurement lineage in [WOLF-PERF-001](../WOLF-PERF-001/PLAN.md)
+  and the [600-pose room fixture](../VDPL-063/present/README.md). A room cadence
+  result and a full-game result answer different questions.
+
+### Measure rendering, delivery and input separately
+
+| Measurement | Timing boundary and workload |
+| --- | --- |
+| Complete renderer draw time | On the VDP, bracket the production render call through completion of all writes, including background, ray walk, walls, sprites, weapon, HUD and palette. Use real page row layout, memory types and resident assets. If measuring resident batches with presentation disabled, retain the same draw work and page access costs, document any unavoidable differences, and verify pixels. Report draws per elapsed second and median/p95/max draw time. Record RUN/transport separately. |
+| Delivered game FPS | On Olimex, count actual changed display pages from the provider's first-visible-row DMA witness over one uninterrupted window. Capture timestamps and refresh counts in VDP RAM and read after final drain. Use a host-side or passive display witness if the active provider cannot record the sequence without guest round trips. Keep submitted, completed and latched frame counts separate. Report the fraction of one-, two- and longer-refresh gaps, median/p95/max and missed deadlines, including any repeated refresh. |
+| Responsiveness | Sample guest input service, completed physics tick and the tick represented by each displayed pose. Report input-service gaps, tick lateness/backlog, input-to-simulation latency and pose age at display. Calibrate or bound the guest/VDP clock relationship for cross-clock latency; otherwise report each interval on its own clock. |
+
+Use a fixed ordered pose list for draw comparisons. For live rendering use a
+fixed input replay on a fixed simulation clock, with the same ending tick and
+work validation. Begin with the retained room rotation and a representative
+actor-rich E1L1 segment that exercises doors, sprites, active weapons, HUD and
+sound. Keep resolution, assets, selected renderer, sound and firmware matched
+within each pair. Pick a finite, repeatable replay window with a known end and
+check its controls and state. Keep the earlier collision-bypass replay
+labelled wherever it is reused for a historical comparison. Include stock
+collision behavior in the representative game workload.
+
+After warm-up, run a bounded uninterrupted measurement window, targeting at
+least 10 seconds per arm. Use RAM counters or a preallocated trace with
+explicit overflow detection and no allocation, SD writes, visual log cue or
+measurement-only UART request in that window. Use a normal drain and then
+retrieve records and save to disk. Compare minimal-counter and trace-enabled
+runs of the same control in alternating order. If the extra trace changes the
+rate or cadence beyond matched control variation, use the minimal run for
+headline FPS and the trace for diagnosis. Report which counters are nested.
+Use repeated matched pairs in both orders, retain raw evidence and reject a
+speedup obtained by dropping required drawing or changing the workload.
+
+### Uncap first, then move useful work ahead of the flip
+
+1. Build the current blocking reference and the same path with ordinary
+   rendering admitted whenever the renderer and page are ready. Retain 30 Hz
+   physics for this pair. An unchanged world state can supply another draw
+   for capacity testing; count repeated poses separately and never treat them
+   as extra physics updates. Remove software presentation pacing in the
+   experimental gameplay path, keep safe scanout synchronization, and leave a
+   separately selectable 30 Hz presentation mode for later comparison. Show
+   that a sufficiently light fixture can deliver above 30 FPS and classify
+   any lower rate in the full-game workload using the timing boundaries above.
+2. Try the smallest Rally-style change on the uncapped path. During a pending
+   latch/retirement, keep input and simulation running. In eZ80-owned memory,
+   assemble the next coherent camera/world snapshot and encode as much of the
+   update packet as possible. If the provider separately grants input storage,
+   transfer it while the previous frame is pending. Start drawing as soon as
+   the new page is writable. Count how much prep and transfer actually moved
+   off the wait path and how long the writable page sits idle before drawing.
+   If the active service only grants pages, start with local prep and check
+   whether an input credit or async readiness signal is needed. No timestamp
+   reads are required to run the pipeline.
+3. Test VDP-side prep as a separate single change if the phase breakdown
+   justifies it. Wolf already keeps wall heights, texture coordinates and
+   sprite candidates in workspace. Evaluate view setup, ray results and
+   sprite projection from an immutable snapshot before acquiring a writable
+   page. Background fill, rasterization, weapon/HUD drawing and palette
+   writes require page ownership. Check row/asset lifetimes, workspace and
+   CPU contention with scanout before adopting any split. If measured
+   pixel-writing work alone routinely takes more than one refresh interval,
+   prioritize the measured draw bottleneck. Pipeline overlap by itself cannot
+   make that workload fit a refresh.
+
+Keep one pending page flip and one independently owned next-input slot for
+the first implementation. Pin the state and sequence used by each draw until
+completion. Allow replacement of a waiting camera pose by a newer one before
+publication. Preserve ordered actions and world changes and the accepted
+delta baseline. Wolf's current serializer owns one frozen generation through
+native completion and may retry the exact same bytes. Start with local prep
+that leaves that buffer alone. Commit staged deltas only after their parent
+generation is accepted. On busy/refused submission, retain the acquired page
+or staged input as the actual contract requires. Verify latch and retirement
+separately, and drain or reset stale work at death, respawn, mode changes and
+exit. Qualify page ownership with delayed retirement, refusal, sequence wrap,
+run failure and final drain. Compare complete controlled frame pixels and
+required gameplay event order outside the timing window.
+
+### Rally precedent and provider check
+
+Rally supplied its staged FRAME implementation. After submitting pose N,
+it grants early credit for **input storage**. The guest can assemble and
+send the latest completed 132-byte pose N+1 while N is pending. The VDP
+checks the tuple and waits for actual DMA retirement and a writable page
+before starting projection and drawing. That implementation overlaps
+eZ80 prep and UART with presentation. Moving Wolf's VDP-side projection
+ahead of retirement is a further experiment. Rally's guest advances
+physics on each nominal 120 Hz MOS tick and coalesces older render poses.
+It reads timing records from RAM after drain, with no guest status poll
+per frame. [FRAME implementation](/Agon/mystuff/AgonArcade/docs/tasks/RALLY-29/one-off-vdpl/staged/frame.inc#L28)
+· [Guest scheduling](/Agon/mystuff/AgonArcade/docs/tasks/RALLY-29/fixture/main.cpp#L85)
+
+Rally reported 53.15 displayed poses/s for staged bitmap, 58.25 for staged
+sprite and 57.57 for the accepted corrected-traffic replay, with 324 of 339
+latch intervals at one refresh and 0 of 720 measured physics steps late in
+the last replay. The report also records 315 poses staged before the previous
+pose became visible and a 9.86 ms median VDP RUN. These are results for
+the roughly six-second measured window of the staged replay. Later Fuji
+timing recorded 59.70 poses/s at one refresh on 433 of 436 ordinary intervals. Use those as reference
+implementations and evidence, with Wolf's clock and workload measured on
+their own terms. [Accepted staged report](/Agon/mystuff/AgonArcade/build/olimex/deployments/rally29-traffic-olimex-r01/sprite-profile.json)
+· [Later Fuji result](/Agon/mystuff/AgonArcade/docs/tasks/RALLY-31/TASK.md#scanline-timing-and-olimex-handback)
+
+The early-credit FRAME route was a Rally one-off. Under WOLF-PIPE-001-02,
+verify which pieces the current shared VDPlet target actually supports,
+including stopped readout and the latest safe page and input ownership
+signals. Pin the shared manifest through the usual fixture guard. Keep
+working on fixture measurement and supported eZ80 prep if a shared
+provider change is needed. Give VDPlet the specific missing behavior for
+review before depending on it. [Firmware and shared-target rules](../../../../FIRMWARE.md)
+
+### Trial 60 Hz and 120 Hz physics separately
+
+Keep uncapped presentation fixed for this comparison. Test the current
+four-MOS-tick step, a two-tick step at 60 Hz, then a one-tick step at 120 Hz.
+Buffer or sample input on every MOS tick during all waits. Physical input
+service, movement integration and gameplay timers must keep their intended
+meaning on the new cadence. At 120 Hz physics can accept an update every
+8.3 ms; a 60 Hz display shows the latest completed state roughly every other
+tick. Measure actual input latency and deadline misses rather than inferring
+them from those nominal rates.
+
+Inventory per-step assumptions first. Preserve movement and turn speed,
+collision distances, door and pushwall travel, fire cadence, actor/AI timers,
+random draws, damage, pickups, death and sound ordering. Use fractional
+accumulators where integer steps would change elapsed behavior. One usable
+first control keeps legacy AI, combat and demo timing on their current
+gameplay clock while testing finer input and player motion. Replay stock
+demos on their existing rules until a faster scheduler passes a separate
+demo correctness comparison. Validate travel, turn and door times against
+elapsed time, and event ordering under stalls and catch-up. Compare 30/60/120
+Hz on the same timed input script with independent output checks. Publish
+achieved update rate, late ticks, simulation debt, input-service and
+input-to-simulation latency, and delivered FPS for each. Leave the
+production physics rate for a decision after that evidence.
+
+### First execution tranche and stop
+
+After review and freeze, complete WOLF-PIPE-001-02 and -03, then qualify the
+low-overhead draw and display controls first. The first physical packet
+should establish the uncapped baseline and whether RAM tracing changes it,
+with matched runs, finite timeouts, the exact input and firmware pins, and
+verified bench restoration. Use that result to pick the first overlap
+candidate for -04 and -05. Keep faster physics as a separate comparison in
+-06. Publish timings and correctness with -07, including which stage limits
+the full-game result and which change actually improved it. Stop for review
+before changing a production default.

@@ -28,7 +28,7 @@
 
 - [WOLF-VIEW-001 · Investigate arbitrary player-controlled viewport sizes](agonport/doc/tasks/WOLF-VIEW-001/PLAN.md)
 
-- [WOLF-PIPE-001 · Independent simulation and newest-pose rendering](agonport/doc/tasks/WOLF-PIPE-001/PLAN.md)
+- [WOLF-PIPE-001 · Uncapped rendering, presentation overlap and faster physics](agonport/doc/tasks/WOLF-PIPE-001/PLAN.md)
 
 - [WOLF-PROFILE-001 · Optional full-game performance recording](agonport/doc/tasks/WOLF-PROFILE-001/PLAN.md)
 
