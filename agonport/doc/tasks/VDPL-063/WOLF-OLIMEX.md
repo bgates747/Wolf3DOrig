@@ -108,6 +108,8 @@ verified the recovery handback. The completed series reused
 typed arm reused the executable, assets and module and uploaded
 only a new 20-byte run tag.
 
-Smith requested a follow-up on nonblocking presentation in the full-game
-weapon workload. The owning plan records the comparison and its checks.
-[Full-game nonblocking presentation](../WOLF-WEAPON-001/PLAN.md#full-game-nonblocking-presentation)
+The follow-up full-game 2×2 completed all four arms and verified production
+handback. With cropped weapons, nonblocking presentation changed whole-window
+throughput from 19.05 to 19.08 FPS and reduced logging-excluded p95 latch
+interval from 66.54 to 49.91 ms.
+[Full-game results](../WOLF-WEAPON-001/PLAN.md#full-game-results-on-olimex)

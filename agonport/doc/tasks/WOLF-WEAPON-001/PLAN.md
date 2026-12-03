@@ -97,7 +97,7 @@ The 600-pose rotating-room result remains the separate scripted reference.
   demo records and 1,975 simulation steps with the same final pose and
   kills. Record any difference before interpreting FPS.
 
-- WOLF-WEAPON-001-08 [ ] Freeze the matched Olimex packets and run the
+- WOLF-WEAPON-001-08 [x] Freeze the matched Olimex packets and run the
   four full-game combinations. Use the current approved shared firmware
   in every arm and record the actual manifest through guarded preflight.
   Reuse Wolf's staged inputs. Measure completed gameplay frames, common
@@ -125,8 +125,7 @@ bytes, package and record storage, and reserved RAM bound. Guest SHA-256
 Six retained offline presentation tests passed, including busy admission,
 delayed retirement and the final displayed frame in the model. The
 [decoder](nonblocking/score.py) joined synthetic latches to both retained
-full-game profiles and rejected truncated or stale reports. Full-game
-execution with this guest remains part of the physical run.
+full-game profiles and rejected truncated or stale reports. The physical run exercised the assembled guest.
 
 All four contract 1 packets passed current commissioned preflight and
 the shared target guard. Their host evidence is under
@@ -134,3 +133,47 @@ the shared target guard. Their host evidence is under
 preview reused 73 of 76 staged files. Actual staging reuses the common
 guest after the first arm. The run order is scaled/blocking,
 cropped/blocking, cropped/nonblocking, scaled/nonblocking.
+
+### Full-game results on Olimex
+
+All four arms completed on December 3, 2026, on shared VDPlet app
+`5cd90c56`. They consumed 1,152 demo inputs and 1,975 simulation steps
+and ended at the reference pose and kill count. Each returned to MOS.
+Production VDPlet v0.1.4-alpha was restored and verified on app0.
+The CLI responded, the listener and transfer worker were idle, and
+serial handles were free. The scheduler released the slot.
+[Scores, report hashes and handback](NONBLOCKING-RESULT.json)
+
+| Weapon | Present | Completed FPS, full window | Completed FPS, logging excluded | Latch FPS, logging excluded | Latch median / p95, logging excluded | Max input-service gap, including logging |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Per-frame scale | Blocking | 17.44 | 17.81 | 19.27 | 49.91 / 66.54 ms | 169 ms |
+| Per-frame scale | Nonblocking | 17.73 | 18.13 | 19.64 | 49.91 / 49.91 ms | 152 ms |
+| Pre-scaled crop | Blocking | 19.05 | 19.50 | 21.14 | 49.91 / 66.54 ms | 172 ms |
+| Pre-scaled crop | Nonblocking | 19.08 | 19.53 | 21.18 | 49.91 / 49.91 ms | 159 ms |
+
+Nonblocking presentation changed full-window throughput by +1.7% with
+per-frame scaling and +0.12% with pre-scaled crops. Its clearest effect
+was on cadence. In the crop pair, the share of consecutive,
+logging-excluded latches separated by four or more refresh periods fell
+from 8.0% to 2.5%. In the scale pair it fell from 11.0% to 3.4%.
+The nonblocking arms spent a median 1 ms acquiring a page and 16 ms
+(scale) or 17 ms (crop) from submission attempt through observed
+retirement, during which the loop could service gameplay work.
+
+Completed FPS uses the guest's prepare-to-fence window. The filtered
+fence rate excludes logging intervals. Latch FPS uses adjacent hardware
+page changes during ordinary gameplay, omitting logging cues and
+discontinuities, including the separate death transitions. The maximum
+input-service gap includes SD writes and other main-loop work. There was
+one run per combination. Both arms carry the new latch instrumentation
+and direct sound transport, so the earlier 21.32 to 24.63 FPS result is
+a separate measurement. The fixture uses the controlled E1L1 replay
+with wall and door collision bypass enabled.
+
+Machine receipts show incremental fixture uploads of 396,091, 22,480,
+20 and 21,872 bytes in run order. All arms after the first reused the
+guest and resident SD assets. The first arm separately staged the
+1,171,664-byte candidate firmware.
+
+The hardware-sprite investigation remains open under WOLF-WEAPON-001-02
+and WOLF-WEAPON-001-03.
