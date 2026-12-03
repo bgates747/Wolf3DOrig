@@ -1,0 +1,1393 @@
+{
+  "date": "2026-12-03",
+  "firmware_sha256": "5cd90c56d2daf95c990b2f9a26ccdc7b59d7f6f7ddca711ae3d780755329fe8e",
+  "shared_manifest_sha256": "8e1424c69c0039ff40646e63396cc855bda9862e9af6ead9a1381ffc7ac4c311",
+  "order": [
+    "present-a",
+    "present-b",
+    "weapon-baseline",
+    "weapon-crop",
+    "wolf-a1",
+    "wolf-b1",
+    "wolf-b2",
+    "wolf-a2"
+  ],
+  "arms": {
+    "present-a": {
+      "job_sha256": "178c5d6f69d5375cf7249fc3f4e1eb4cb9ac576494aad8856c225dbcc21cec67",
+      "results_sha256": {
+        "latches.bin": "55df48b8923c042d3f538f849c5d4b8451e800200f733fa7c4bbc91ccf69ce5d",
+        "native.bin": "5f3d3f40fe4f0f806aa3282b283af842edfed99fe010c6dd05850ce98cfc85a4",
+        "timing.bin": "7b7d8967c5eb3de8ea600835728fb56058771b2ed81177a96c496041662360ac",
+        "vdp-usb.bin": "c4cd54b83c00f2679f190737183962d882e2c43b0dee728812e7a9d5c5bbbefb"
+      },
+      "score": {
+        "changed_pages": 600,
+        "latch_fps": 30.05724273923144,
+        "median_latch_us": 33270,
+        "p95_latch_us": 33270.0,
+        "maximum_input_gap_ms": 29,
+        "acquire_wait_median_ms": null,
+        "retire_wait_median_ms": null
+      }
+    },
+    "present-b": {
+      "job_sha256": "48a6e085be68a1d13343056189d80f41c201c8aa0666baf467cc0ab31e80f9ea",
+      "results_sha256": {
+        "latches.bin": "ffd4ab62f4a7d82f114e33d3e05ac0b641dbb80980630a6742dae3d7ccd93a49",
+        "native.bin": "5ce88c8c3f3af8206d8fdaf9c9a16a81d4f5d80d308e15cba512714779981679",
+        "timing.bin": "a86fa7c0703a31d93f6090b4a80a4b5750e7790948bb4abe5c9624eb73b822e3",
+        "vdp-usb.bin": "01f48ed0447e7593c24338d15dfd70768522c5916aa659fd5db3dcafd033e2ef"
+      },
+      "score": {
+        "changed_pages": 600,
+        "latch_fps": 30.05724123098804,
+        "median_latch_us": 33270,
+        "p95_latch_us": 33270.0,
+        "maximum_input_gap_ms": 26,
+        "acquire_wait_median_ms": 1.0,
+        "retire_wait_median_ms": 4.0
+      }
+    },
+    "weapon-baseline": {
+      "job_sha256": "63d99b97c30c2630317b84e0ed884f18c532ee4e44278f01e46676ec3f136886",
+      "results_sha256": {
+        "WOLFEND.BIN": "8041edccf3724b78aa32bb029bd6f0ee6f1faf02a48e050e84b10a29f706b0c7",
+        "WOLFPROF.BIN": "58bdd9c82e5eef69fb4162dcb687906ef04cf515a0c6e5c78e3b8c93f3c06b7a",
+        "vdp-usb.bin": "e4a2c71630e4d3033f310853ba6fca3fce1bf425463be278b6c89495c31eae48"
+      },
+      "score": {
+        "completed_presentations": 1538,
+        "work": {
+          "demo_records": 1152,
+          "simulation_steps": 1975,
+          "final_x": 1640295,
+          "final_y": 3776708,
+          "final_angle": 166,
+          "kills": 0
+        },
+        "module_sha256": "7490d81c2f1e6aed85142d9604a0cad9a3949c03ec236cc818d1c6a339602463",
+        "guest_sha256": "d70e47961a8dee4914a59271fd4cc6862a2cfbab2d1411b619f6cafb71948db1",
+        "profile_sha256": "58bdd9c82e5eef69fb4162dcb687906ef04cf515a0c6e5c78e3b8c93f3c06b7a",
+        "seal_sha256": "8041edccf3724b78aa32bb029bd6f0ee6f1faf02a48e050e84b10a29f706b0c7",
+        "blocks": 14,
+        "first_prepare_to_last_fence_ms": 72122,
+        "whole_measured_window_fps": 21.324977122098666,
+        "all_fence_intervals": {
+          "count": 1537,
+          "mean": 46.88549121665582,
+          "median": 34,
+          "p95": 51,
+          "max": 2545,
+          "total_ms": 72063,
+          "fps": 21.328559732456323,
+          "histogram_ms": {
+            "32": 4,
+            "33": 556,
+            "34": 218,
+            "49": 86,
+            "50": 587,
+            "51": 15,
+            "66": 7,
+            "67": 8,
+            "82": 2,
+            "83": 27,
+            "84": 11,
+            "99": 1,
+            "150": 1,
+            "166": 2,
+            "167": 3,
+            "182": 1,
+            "183": 2,
+            "200": 3,
+            "216": 1,
+            "2528": 1,
+            "2545": 1
+          }
+        },
+        "logging_excluded_intervals": {
+          "count": 1511,
+          "mean": 45.74255459960291,
+          "median": 34,
+          "p95": 50,
+          "max": 2545,
+          "total_ms": 69117,
+          "fps": 21.861481256420273,
+          "histogram_ms": {
+            "32": 4,
+            "33": 552,
+            "34": 217,
+            "49": 85,
+            "50": 581,
+            "51": 15,
+            "66": 7,
+            "67": 8,
+            "82": 2,
+            "83": 27,
+            "84": 10,
+            "99": 1,
+            "2528": 1,
+            "2545": 1
+          }
+        },
+        "excluded_intervals": 26,
+        "logged_gaps": [
+          {
+            "start": 41198,
+            "end": 41363,
+            "io_start": 41216,
+            "io_end": 41363,
+            "total_ms": 165,
+            "disk_ms": 147
+          },
+          {
+            "start": 46386,
+            "end": 46510,
+            "io_start": 46389,
+            "io_end": 46510,
+            "total_ms": 124,
+            "disk_ms": 121
+          },
+          {
+            "start": 51427,
+            "end": 51598,
+            "io_start": 51446,
+            "io_end": 51598,
+            "total_ms": 171,
+            "disk_ms": 152
+          },
+          {
+            "start": 57013,
+            "end": 57125,
+            "io_start": 57019,
+            "io_end": 57125,
+            "total_ms": 112,
+            "disk_ms": 106
+          },
+          {
+            "start": 62180,
+            "end": 62330,
+            "io_start": 62193,
+            "io_end": 62330,
+            "total_ms": 150,
+            "disk_ms": 137
+          },
+          {
+            "start": 67146,
+            "end": 67275,
+            "io_start": 67150,
+            "io_end": 67275,
+            "total_ms": 129,
+            "disk_ms": 125
+          },
+          {
+            "start": 72003,
+            "end": 72161,
+            "io_start": 72024,
+            "io_end": 72161,
+            "total_ms": 158,
+            "disk_ms": 137
+          },
+          {
+            "start": 76596,
+            "end": 76740,
+            "io_start": 76615,
+            "io_end": 76740,
+            "total_ms": 144,
+            "disk_ms": 125
+          },
+          {
+            "start": 81704,
+            "end": 81830,
+            "io_start": 81705,
+            "io_end": 81830,
+            "total_ms": 126,
+            "disk_ms": 125
+          },
+          {
+            "start": 86842,
+            "end": 86996,
+            "io_start": 86862,
+            "io_end": 86996,
+            "total_ms": 154,
+            "disk_ms": 134
+          },
+          {
+            "start": 92017,
+            "end": 92161,
+            "io_start": 92036,
+            "io_end": 92161,
+            "total_ms": 144,
+            "disk_ms": 125
+          },
+          {
+            "start": 97192,
+            "end": 97343,
+            "io_start": 97209,
+            "io_end": 97343,
+            "total_ms": 151,
+            "disk_ms": 134
+          },
+          {
+            "start": 106069,
+            "end": 106204,
+            "io_start": 106075,
+            "io_end": 106204,
+            "total_ms": 135,
+            "disk_ms": 129
+          }
+        ],
+        "terminal_logging_gap": "end not yet in a subsequent block"
+      }
+    },
+    "weapon-crop": {
+      "job_sha256": "cb1d210e5cc77f0a84d9b75c829e77a25138ceb5ef9878a858153faed1e85f62",
+      "results_sha256": {
+        "WOLFEND.BIN": "563b67c636a63ccaf4b52caee39f137504948b29d9f5b7b9078e40ad7ff5e61f",
+        "WOLFPROF.BIN": "87505f96a867a8d6e5d0f5ea197d994e5c1488708fc8bc6cb7c739611ae045c5",
+        "vdp-usb.bin": "6c06f4f2286d473a4ff3af2010bab31d5cd50e717e4e88cb1f5e3e6e8c764706"
+      },
+      "score": {
+        "completed_presentations": 1779,
+        "work": {
+          "demo_records": 1152,
+          "simulation_steps": 1975,
+          "final_x": 1640295,
+          "final_y": 3776708,
+          "final_angle": 166,
+          "kills": 0
+        },
+        "module_sha256": "8a269d0801c4093eaaf82b19cca5767bf8e69f95fc0c666f18dad76493dbea22",
+        "guest_sha256": "d70e47961a8dee4914a59271fd4cc6862a2cfbab2d1411b619f6cafb71948db1",
+        "profile_sha256": "87505f96a867a8d6e5d0f5ea197d994e5c1488708fc8bc6cb7c739611ae045c5",
+        "seal_sha256": "563b67c636a63ccaf4b52caee39f137504948b29d9f5b7b9078e40ad7ff5e61f",
+        "blocks": 16,
+        "first_prepare_to_last_fence_ms": 72231,
+        "whole_measured_window_fps": 24.629314283340946,
+        "all_fence_intervals": {
+          "count": 1778,
+          "mean": 40.58605174353206,
+          "median": 33.0,
+          "p95": 50,
+          "max": 2529,
+          "total_ms": 72162,
+          "fps": 24.639006679415758,
+          "histogram_ms": {
+            "32": 15,
+            "33": 1071,
+            "34": 420,
+            "49": 25,
+            "50": 167,
+            "51": 4,
+            "66": 7,
+            "67": 12,
+            "82": 3,
+            "83": 27,
+            "84": 10,
+            "150": 2,
+            "166": 2,
+            "167": 2,
+            "182": 1,
+            "183": 6,
+            "199": 1,
+            "201": 1,
+            "2512": 1,
+            "2529": 1
+          }
+        },
+        "logging_excluded_intervals": {
+          "count": 1748,
+          "mean": 39.464530892448515,
+          "median": 33.0,
+          "p95": 50,
+          "max": 2529,
+          "total_ms": 68984,
+          "fps": 25.339209091963355,
+          "histogram_ms": {
+            "32": 15,
+            "33": 1061,
+            "34": 417,
+            "49": 25,
+            "50": 165,
+            "51": 4,
+            "66": 7,
+            "67": 12,
+            "82": 3,
+            "83": 27,
+            "84": 10,
+            "2512": 1,
+            "2529": 1
+          }
+        },
+        "excluded_intervals": 30,
+        "logged_gaps": [
+          {
+            "start": 40356,
+            "end": 40511,
+            "io_start": 40361,
+            "io_end": 40511,
+            "total_ms": 155,
+            "disk_ms": 150
+          },
+          {
+            "start": 45529,
+            "end": 45655,
+            "io_start": 45535,
+            "io_end": 45655,
+            "total_ms": 126,
+            "disk_ms": 120
+          },
+          {
+            "start": 49836,
+            "end": 49977,
+            "io_start": 49843,
+            "io_end": 49977,
+            "total_ms": 141,
+            "disk_ms": 134
+          },
+          {
+            "start": 54048,
+            "end": 54193,
+            "io_start": 54069,
+            "io_end": 54193,
+            "total_ms": 145,
+            "disk_ms": 124
+          },
+          {
+            "start": 59217,
+            "end": 59345,
+            "io_start": 59225,
+            "io_end": 59345,
+            "total_ms": 128,
+            "disk_ms": 120
+          },
+          {
+            "start": 64244,
+            "end": 64375,
+            "io_start": 64249,
+            "io_end": 64375,
+            "total_ms": 131,
+            "disk_ms": 126
+          },
+          {
+            "start": 68402,
+            "end": 68544,
+            "io_start": 68408,
+            "io_end": 68544,
+            "total_ms": 142,
+            "disk_ms": 136
+          },
+          {
+            "start": 72609,
+            "end": 72742,
+            "io_start": 72616,
+            "io_end": 72742,
+            "total_ms": 133,
+            "disk_ms": 126
+          },
+          {
+            "start": 76769,
+            "end": 76912,
+            "io_start": 76775,
+            "io_end": 76912,
+            "total_ms": 143,
+            "disk_ms": 137
+          },
+          {
+            "start": 81209,
+            "end": 81342,
+            "io_start": 81217,
+            "io_end": 81342,
+            "total_ms": 133,
+            "disk_ms": 125
+          },
+          {
+            "start": 85751,
+            "end": 85882,
+            "io_start": 85758,
+            "io_end": 85882,
+            "total_ms": 131,
+            "disk_ms": 124
+          },
+          {
+            "start": 90324,
+            "end": 90469,
+            "io_start": 90333,
+            "io_end": 90469,
+            "total_ms": 145,
+            "disk_ms": 136
+          },
+          {
+            "start": 95001,
+            "end": 95149,
+            "io_start": 95024,
+            "io_end": 95149,
+            "total_ms": 148,
+            "disk_ms": 125
+          },
+          {
+            "start": 99709,
+            "end": 99853,
+            "io_start": 99715,
+            "io_end": 99853,
+            "total_ms": 144,
+            "disk_ms": 138
+          },
+          {
+            "start": 106193,
+            "end": 106317,
+            "io_start": 106202,
+            "io_end": 106317,
+            "total_ms": 124,
+            "disk_ms": 115
+          }
+        ],
+        "terminal_logging_gap": "end not yet in a subsequent block"
+      }
+    },
+    "wolf-a1": {
+      "job_sha256": "b64c92e07c89defde1e22dfbf9b2607e12933b809378508c513b04667602a5fe",
+      "results_sha256": {
+        "WOLFEND.BIN": "47a23f58db9e8525701862a5de06051f1bd8d6819fbb8ad80dbcba6c13357ae2",
+        "WOLFPROF.BIN": "a5a70064657b9d5ee009be310d3b92a0bd69f0365afdf135f61a2a40000aece3",
+        "vdp-usb.bin": "82f12005fa45b2aba3d1cd2cd68e4a5842327adb68c3e41fa383c66f0df932e5"
+      },
+      "score": {
+        "completed_presentations": 1299,
+        "work": {
+          "demo_records": 1152,
+          "simulation_steps": 1975,
+          "final_x": 1640295,
+          "final_y": 3776708,
+          "final_angle": 166,
+          "kills": 0
+        },
+        "module_sha256": "0f1172c8248c308231a000ba7e45e8bc0ed850e157db7b017cd5baf799a4c1c9",
+        "guest_sha256": "d70e47961a8dee4914a59271fd4cc6862a2cfbab2d1411b619f6cafb71948db1",
+        "profile_sha256": "a5a70064657b9d5ee009be310d3b92a0bd69f0365afdf135f61a2a40000aece3",
+        "seal_sha256": "47a23f58db9e8525701862a5de06051f1bd8d6819fbb8ad80dbcba6c13357ae2",
+        "blocks": 14,
+        "first_prepare_to_last_fence_ms": 72158,
+        "whole_measured_window_fps": 18.00216192244796,
+        "all_fence_intervals": {
+          "count": 1298,
+          "mean": 55.54314329738059,
+          "median": 50.0,
+          "p95": 67,
+          "max": 2545,
+          "total_ms": 72095,
+          "fps": 18.004022470351618,
+          "histogram_ms": {
+            "32": 1,
+            "33": 79,
+            "34": 29,
+            "49": 130,
+            "50": 959,
+            "51": 28,
+            "66": 5,
+            "67": 7,
+            "83": 7,
+            "84": 2,
+            "99": 7,
+            "100": 15,
+            "101": 3,
+            "115": 2,
+            "116": 6,
+            "117": 3,
+            "149": 1,
+            "166": 5,
+            "183": 3,
+            "184": 1,
+            "199": 2,
+            "217": 1,
+            "2529": 1,
+            "2545": 1
+          }
+        },
+        "logging_excluded_intervals": {
+          "count": 1272,
+          "mean": 54.3246855345912,
+          "median": 50.0,
+          "p95": 51,
+          "max": 2545,
+          "total_ms": 69101,
+          "fps": 18.40783780263672,
+          "histogram_ms": {
+            "32": 1,
+            "33": 78,
+            "34": 28,
+            "49": 130,
+            "50": 949,
+            "51": 28,
+            "66": 5,
+            "67": 7,
+            "83": 7,
+            "84": 2,
+            "99": 7,
+            "100": 14,
+            "101": 3,
+            "115": 2,
+            "116": 6,
+            "117": 3,
+            "2529": 1,
+            "2545": 1
+          }
+        },
+        "excluded_intervals": 26,
+        "logged_gaps": [
+          {
+            "start": 41226,
+            "end": 41388,
+            "io_start": 41243,
+            "io_end": 41388,
+            "total_ms": 162,
+            "disk_ms": 145
+          },
+          {
+            "start": 46403,
+            "end": 46528,
+            "io_start": 46417,
+            "io_end": 46528,
+            "total_ms": 125,
+            "disk_ms": 111
+          },
+          {
+            "start": 51538,
+            "end": 51686,
+            "io_start": 51557,
+            "io_end": 51686,
+            "total_ms": 148,
+            "disk_ms": 129
+          },
+          {
+            "start": 57076,
+            "end": 57186,
+            "io_start": 57080,
+            "io_end": 57186,
+            "total_ms": 110,
+            "disk_ms": 106
+          },
+          {
+            "start": 62214,
+            "end": 62337,
+            "io_start": 62220,
+            "io_end": 62337,
+            "total_ms": 123,
+            "disk_ms": 117
+          },
+          {
+            "start": 67380,
+            "end": 67524,
+            "io_start": 67394,
+            "io_end": 67524,
+            "total_ms": 144,
+            "disk_ms": 130
+          },
+          {
+            "start": 72551,
+            "end": 72684,
+            "io_start": 72567,
+            "io_end": 72684,
+            "total_ms": 133,
+            "disk_ms": 117
+          },
+          {
+            "start": 77693,
+            "end": 77827,
+            "io_start": 77707,
+            "io_end": 77827,
+            "total_ms": 134,
+            "disk_ms": 120
+          },
+          {
+            "start": 82850,
+            "end": 82997,
+            "io_start": 82864,
+            "io_end": 82997,
+            "total_ms": 147,
+            "disk_ms": 133
+          },
+          {
+            "start": 88006,
+            "end": 88138,
+            "io_start": 88021,
+            "io_end": 88138,
+            "total_ms": 132,
+            "disk_ms": 117
+          },
+          {
+            "start": 93147,
+            "end": 93292,
+            "io_start": 93161,
+            "io_end": 93292,
+            "total_ms": 145,
+            "disk_ms": 131
+          },
+          {
+            "start": 98298,
+            "end": 98435,
+            "io_start": 98318,
+            "io_end": 98435,
+            "total_ms": 137,
+            "disk_ms": 117
+          },
+          {
+            "start": 106132,
+            "end": 106254,
+            "io_start": 106136,
+            "io_end": 106254,
+            "total_ms": 122,
+            "disk_ms": 118
+          }
+        ],
+        "terminal_logging_gap": "end not yet in a subsequent block"
+      }
+    },
+    "wolf-b1": {
+      "job_sha256": "1f4df7a0d5d008c2b66ed431173ef083f42f522685eca5d877cbeb162c9c0b5a",
+      "results_sha256": {
+        "WOLFEND.BIN": "189c6f25ee0ec2d06a1cc7255ea341451c22a4dac3fff49a5c940d248893bfda",
+        "WOLFPROF.BIN": "9ce7371cb35b42405a88c641db98160d2f92e73bd05ee3df4db565e536081902",
+        "vdp-usb.bin": "8fc7fb146415df46c52fad638b00035fa0022b59d0b219d19688bae36ac27eda"
+      },
+      "score": {
+        "completed_presentations": 1304,
+        "work": {
+          "demo_records": 1152,
+          "simulation_steps": 1975,
+          "final_x": 1640295,
+          "final_y": 3776708,
+          "final_angle": 166,
+          "kills": 0
+        },
+        "module_sha256": "072b8ceb9ec1a2f7b15f3f3d690983efc83f23255500804948de81b5cea35524",
+        "guest_sha256": "d70e47961a8dee4914a59271fd4cc6862a2cfbab2d1411b619f6cafb71948db1",
+        "profile_sha256": "9ce7371cb35b42405a88c641db98160d2f92e73bd05ee3df4db565e536081902",
+        "seal_sha256": "189c6f25ee0ec2d06a1cc7255ea341451c22a4dac3fff49a5c940d248893bfda",
+        "blocks": 14,
+        "first_prepare_to_last_fence_ms": 72194,
+        "whole_measured_window_fps": 18.062442862287725,
+        "all_fence_intervals": {
+          "count": 1303,
+          "mean": 55.3561013046815,
+          "median": 50,
+          "p95": 66,
+          "max": 2545,
+          "total_ms": 72129,
+          "fps": 18.064856021849742,
+          "histogram_ms": {
+            "33": 83,
+            "34": 35,
+            "49": 128,
+            "50": 964,
+            "51": 23,
+            "66": 6,
+            "67": 5,
+            "83": 8,
+            "84": 2,
+            "99": 8,
+            "100": 14,
+            "101": 1,
+            "116": 6,
+            "117": 5,
+            "150": 1,
+            "166": 2,
+            "167": 2,
+            "182": 1,
+            "183": 5,
+            "199": 1,
+            "216": 1,
+            "2545": 2
+          }
+        },
+        "logging_excluded_intervals": {
+          "count": 1277,
+          "mean": 54.13860610806578,
+          "median": 50,
+          "p95": 51,
+          "max": 2545,
+          "total_ms": 69135,
+          "fps": 18.47110725392348,
+          "histogram_ms": {
+            "33": 81,
+            "34": 35,
+            "49": 128,
+            "50": 954,
+            "51": 23,
+            "66": 6,
+            "67": 5,
+            "83": 8,
+            "84": 2,
+            "99": 8,
+            "100": 13,
+            "101": 1,
+            "116": 6,
+            "117": 5,
+            "2545": 2
+          }
+        },
+        "excluded_intervals": 26,
+        "logged_gaps": [
+          {
+            "start": 41209,
+            "end": 41368,
+            "io_start": 41223,
+            "io_end": 41368,
+            "total_ms": 159,
+            "disk_ms": 145
+          },
+          {
+            "start": 46380,
+            "end": 46511,
+            "io_start": 46397,
+            "io_end": 46511,
+            "total_ms": 131,
+            "disk_ms": 114
+          },
+          {
+            "start": 51518,
+            "end": 51666,
+            "io_start": 51537,
+            "io_end": 51666,
+            "total_ms": 148,
+            "disk_ms": 129
+          },
+          {
+            "start": 57039,
+            "end": 57146,
+            "io_start": 57043,
+            "io_end": 57146,
+            "total_ms": 107,
+            "disk_ms": 103
+          },
+          {
+            "start": 62177,
+            "end": 62298,
+            "io_start": 62183,
+            "io_end": 62298,
+            "total_ms": 121,
+            "disk_ms": 115
+          },
+          {
+            "start": 67326,
+            "end": 67468,
+            "io_start": 67340,
+            "io_end": 67468,
+            "total_ms": 142,
+            "disk_ms": 128
+          },
+          {
+            "start": 72497,
+            "end": 72635,
+            "io_start": 72513,
+            "io_end": 72635,
+            "total_ms": 138,
+            "disk_ms": 122
+          },
+          {
+            "start": 77640,
+            "end": 77771,
+            "io_start": 77654,
+            "io_end": 77771,
+            "total_ms": 131,
+            "disk_ms": 117
+          },
+          {
+            "start": 82779,
+            "end": 82925,
+            "io_start": 82794,
+            "io_end": 82925,
+            "total_ms": 146,
+            "disk_ms": 131
+          },
+          {
+            "start": 87952,
+            "end": 88084,
+            "io_start": 87967,
+            "io_end": 88084,
+            "total_ms": 132,
+            "disk_ms": 117
+          },
+          {
+            "start": 93094,
+            "end": 93234,
+            "io_start": 93107,
+            "io_end": 93234,
+            "total_ms": 140,
+            "disk_ms": 127
+          },
+          {
+            "start": 98278,
+            "end": 98418,
+            "io_start": 98298,
+            "io_end": 98418,
+            "total_ms": 140,
+            "disk_ms": 120
+          },
+          {
+            "start": 106128,
+            "end": 106250,
+            "io_start": 106132,
+            "io_end": 106250,
+            "total_ms": 122,
+            "disk_ms": 118
+          }
+        ],
+        "terminal_logging_gap": "end not yet in a subsequent block"
+      }
+    },
+    "wolf-b2": {
+      "job_sha256": "f535763ef9142ef6cb80ade596b03cb2f7ff96c075afbac71db729a31def48f0",
+      "results_sha256": {
+        "WOLFEND.BIN": "8328d0f2bed249bf3ad93d97340db5ce7048663f836fef975a78858c9ba0731c",
+        "WOLFPROF.BIN": "9102ee5200a3028ed38f38cf957dd01055240734385eca4dc0b8da052bdeb474",
+        "vdp-usb.bin": "29a382176ae5e9156c9e441467075fd1d17c80d62ae2d005c3cab3fb8609185c"
+      },
+      "score": {
+        "completed_presentations": 1314,
+        "work": {
+          "demo_records": 1152,
+          "simulation_steps": 1975,
+          "final_x": 1640295,
+          "final_y": 3776708,
+          "final_angle": 166,
+          "kills": 0
+        },
+        "module_sha256": "072b8ceb9ec1a2f7b15f3f3d690983efc83f23255500804948de81b5cea35524",
+        "guest_sha256": "d70e47961a8dee4914a59271fd4cc6862a2cfbab2d1411b619f6cafb71948db1",
+        "profile_sha256": "9102ee5200a3028ed38f38cf957dd01055240734385eca4dc0b8da052bdeb474",
+        "seal_sha256": "8328d0f2bed249bf3ad93d97340db5ce7048663f836fef975a78858c9ba0731c",
+        "blocks": 14,
+        "first_prepare_to_last_fence_ms": 72210,
+        "whole_measured_window_fps": 18.196925633568757,
+        "all_fence_intervals": {
+          "count": 1313,
+          "mean": 54.94744859101295,
+          "median": 50,
+          "p95": 67,
+          "max": 2545,
+          "total_ms": 72146,
+          "fps": 18.199207163252293,
+          "histogram_ms": {
+            "32": 1,
+            "33": 108,
+            "34": 41,
+            "49": 132,
+            "50": 931,
+            "51": 29,
+            "66": 3,
+            "67": 6,
+            "83": 9,
+            "84": 2,
+            "99": 7,
+            "100": 18,
+            "101": 2,
+            "115": 1,
+            "116": 5,
+            "117": 3,
+            "150": 1,
+            "166": 2,
+            "167": 2,
+            "183": 7,
+            "233": 1,
+            "2528": 1,
+            "2545": 1
+          }
+        },
+        "logging_excluded_intervals": {
+          "count": 1287,
+          "mean": 53.73193473193473,
+          "median": 50,
+          "p95": 51,
+          "max": 2545,
+          "total_ms": 69153,
+          "fps": 18.61090625135569,
+          "histogram_ms": {
+            "32": 1,
+            "33": 106,
+            "34": 41,
+            "49": 129,
+            "50": 924,
+            "51": 29,
+            "66": 3,
+            "67": 6,
+            "83": 9,
+            "84": 2,
+            "99": 7,
+            "100": 17,
+            "101": 2,
+            "115": 1,
+            "116": 5,
+            "117": 3,
+            "2528": 1,
+            "2545": 1
+          }
+        },
+        "excluded_intervals": 26,
+        "logged_gaps": [
+          {
+            "start": 41220,
+            "end": 41380,
+            "io_start": 41237,
+            "io_end": 41380,
+            "total_ms": 160,
+            "disk_ms": 143
+          },
+          {
+            "start": 46393,
+            "end": 46524,
+            "io_start": 46410,
+            "io_end": 46524,
+            "total_ms": 131,
+            "disk_ms": 114
+          },
+          {
+            "start": 51531,
+            "end": 51680,
+            "io_start": 51550,
+            "io_end": 51680,
+            "total_ms": 149,
+            "disk_ms": 130
+          },
+          {
+            "start": 57102,
+            "end": 57212,
+            "io_start": 57106,
+            "io_end": 57212,
+            "total_ms": 110,
+            "disk_ms": 106
+          },
+          {
+            "start": 62259,
+            "end": 62382,
+            "io_start": 62263,
+            "io_end": 62382,
+            "total_ms": 123,
+            "disk_ms": 119
+          },
+          {
+            "start": 67421,
+            "end": 67565,
+            "io_start": 67436,
+            "io_end": 67565,
+            "total_ms": 144,
+            "disk_ms": 129
+          },
+          {
+            "start": 72593,
+            "end": 72727,
+            "io_start": 72610,
+            "io_end": 72727,
+            "total_ms": 134,
+            "disk_ms": 117
+          },
+          {
+            "start": 77752,
+            "end": 77900,
+            "io_start": 77767,
+            "io_end": 77900,
+            "total_ms": 148,
+            "disk_ms": 133
+          },
+          {
+            "start": 82908,
+            "end": 83039,
+            "io_start": 82923,
+            "io_end": 83039,
+            "total_ms": 131,
+            "disk_ms": 116
+          },
+          {
+            "start": 88049,
+            "end": 88184,
+            "io_start": 88064,
+            "io_end": 88184,
+            "total_ms": 135,
+            "disk_ms": 120
+          },
+          {
+            "start": 93207,
+            "end": 93349,
+            "io_start": 93220,
+            "io_end": 93349,
+            "total_ms": 142,
+            "disk_ms": 129
+          },
+          {
+            "start": 98377,
+            "end": 98514,
+            "io_start": 98394,
+            "io_end": 98514,
+            "total_ms": 137,
+            "disk_ms": 120
+          },
+          {
+            "start": 106158,
+            "end": 106280,
+            "io_start": 106162,
+            "io_end": 106280,
+            "total_ms": 122,
+            "disk_ms": 118
+          }
+        ],
+        "terminal_logging_gap": "end not yet in a subsequent block"
+      }
+    },
+    "wolf-a2": {
+      "job_sha256": "ac5b924b124203be52b77ff1e97fad2dd7537ef7139740fc479d50751163c776",
+      "results_sha256": {
+        "WOLFEND.BIN": "3f729d5a98faa58b3b7af4791c6ba43c4e4ec8685e22c72a47d62f166450a8d6",
+        "WOLFPROF.BIN": "6f7d46c0848f2b99c24b4673bf95712a6306b01c8bbaa66cc30001d2b06ea6c7",
+        "vdp-usb.bin": "682e6ad388c82ff5a507c14bfcd4de976b8b0c4697d30581eaf4373015567959"
+      },
+      "score": {
+        "completed_presentations": 1312,
+        "work": {
+          "demo_records": 1152,
+          "simulation_steps": 1975,
+          "final_x": 1640295,
+          "final_y": 3776708,
+          "final_angle": 166,
+          "kills": 0
+        },
+        "module_sha256": "0f1172c8248c308231a000ba7e45e8bc0ed850e157db7b017cd5baf799a4c1c9",
+        "guest_sha256": "d70e47961a8dee4914a59271fd4cc6862a2cfbab2d1411b619f6cafb71948db1",
+        "profile_sha256": "6f7d46c0848f2b99c24b4673bf95712a6306b01c8bbaa66cc30001d2b06ea6c7",
+        "seal_sha256": "3f729d5a98faa58b3b7af4791c6ba43c4e4ec8685e22c72a47d62f166450a8d6",
+        "blocks": 14,
+        "first_prepare_to_last_fence_ms": 72261,
+        "whole_measured_window_fps": 18.156405253179447,
+        "all_fence_intervals": {
+          "count": 1311,
+          "mean": 55.06941266209001,
+          "median": 50,
+          "p95": 67,
+          "max": 2545,
+          "total_ms": 72196,
+          "fps": 18.15890077012577,
+          "histogram_ms": {
+            "33": 97,
+            "34": 40,
+            "49": 134,
+            "50": 947,
+            "51": 24,
+            "66": 3,
+            "67": 5,
+            "83": 7,
+            "84": 2,
+            "99": 7,
+            "100": 20,
+            "101": 1,
+            "116": 5,
+            "117": 4,
+            "150": 1,
+            "166": 2,
+            "167": 4,
+            "183": 3,
+            "184": 1,
+            "199": 1,
+            "216": 1,
+            "2528": 1,
+            "2545": 1
+          }
+        },
+        "logging_excluded_intervals": {
+          "count": 1285,
+          "mean": 53.878599221789884,
+          "median": 50,
+          "p95": 51,
+          "max": 2545,
+          "total_ms": 69234,
+          "fps": 18.560244966346016,
+          "histogram_ms": {
+            "33": 95,
+            "34": 40,
+            "49": 132,
+            "50": 939,
+            "51": 24,
+            "66": 3,
+            "67": 5,
+            "83": 7,
+            "84": 2,
+            "99": 7,
+            "100": 19,
+            "101": 1,
+            "116": 5,
+            "117": 4,
+            "2528": 1,
+            "2545": 1
+          }
+        },
+        "excluded_intervals": 26,
+        "logged_gaps": [
+          {
+            "start": 41196,
+            "end": 41357,
+            "io_start": 41212,
+            "io_end": 41357,
+            "total_ms": 161,
+            "disk_ms": 145
+          },
+          {
+            "start": 46386,
+            "end": 46514,
+            "io_start": 46402,
+            "io_end": 46514,
+            "total_ms": 128,
+            "disk_ms": 112
+          },
+          {
+            "start": 51540,
+            "end": 51686,
+            "io_start": 51559,
+            "io_end": 51686,
+            "total_ms": 146,
+            "disk_ms": 127
+          },
+          {
+            "start": 57045,
+            "end": 57152,
+            "io_start": 57049,
+            "io_end": 57152,
+            "total_ms": 107,
+            "disk_ms": 103
+          },
+          {
+            "start": 62183,
+            "end": 62304,
+            "io_start": 62189,
+            "io_end": 62304,
+            "total_ms": 121,
+            "disk_ms": 115
+          },
+          {
+            "start": 67313,
+            "end": 67459,
+            "io_start": 67329,
+            "io_end": 67459,
+            "total_ms": 146,
+            "disk_ms": 130
+          },
+          {
+            "start": 72486,
+            "end": 72622,
+            "io_start": 72503,
+            "io_end": 72622,
+            "total_ms": 136,
+            "disk_ms": 119
+          },
+          {
+            "start": 77662,
+            "end": 77807,
+            "io_start": 77676,
+            "io_end": 77807,
+            "total_ms": 145,
+            "disk_ms": 131
+          },
+          {
+            "start": 82818,
+            "end": 82950,
+            "io_start": 82833,
+            "io_end": 82950,
+            "total_ms": 132,
+            "disk_ms": 117
+          },
+          {
+            "start": 87975,
+            "end": 88110,
+            "io_start": 87990,
+            "io_end": 88110,
+            "total_ms": 135,
+            "disk_ms": 120
+          },
+          {
+            "start": 93116,
+            "end": 93261,
+            "io_start": 93130,
+            "io_end": 93261,
+            "total_ms": 145,
+            "disk_ms": 131
+          },
+          {
+            "start": 98283,
+            "end": 98421,
+            "io_start": 98303,
+            "io_end": 98421,
+            "total_ms": 138,
+            "disk_ms": 118
+          },
+          {
+            "start": 106184,
+            "end": 106309,
+            "io_start": 106188,
+            "io_end": 106309,
+            "total_ms": 125,
+            "disk_ms": 121
+          }
+        ],
+        "terminal_logging_gap": "end not yet in a subsequent block"
+      }
+    }
+  },
+  "uploads": [
+    {
+      "target": "/extender/install/wolf-batch-dec03-r03/candidate-vdp.bin",
+      "bytes": 1171664,
+      "source_sha256": "5cd90c56d2daf95c990b2f9a26ccdc7b59d7f6f7ddca711ae3d780755329fe8e"
+    },
+    {
+      "target": "/test/wolf3dorig/WPRUN.BIN",
+      "bytes": 332064,
+      "source_sha256": "eca2c49383b4c63fed4183fc463b95d8ab3225b51b38a22fe2d78cf8aac94cfb"
+    },
+    {
+      "target": "/test/wolf3dorig/level_00/crops.agnb",
+      "bytes": 635460,
+      "source_sha256": "6d1d42ae652442f9a2b71809a1f920ad85624f2cb6648709f9d7a149ba9b8208"
+    },
+    {
+      "target": "/test/wolf3dorig/level_00/room_baby.w3l",
+      "bytes": 13814,
+      "source_sha256": "2c4e2695aecdf19ea8c1d07930999fb23aaa7628f0364ff1140e7bf1ce4afbc9"
+    },
+    {
+      "target": "/test/wolf3dorig/level_00/room_easy.w3l",
+      "bytes": 13814,
+      "source_sha256": "67743b36be7d4f7c086bad18a15e754030309a208319d74a6837574f8192bbd3"
+    },
+    {
+      "target": "/test/wolf3dorig/level_00/room_hard.w3l",
+      "bytes": 13814,
+      "source_sha256": "c4d1d730d2b464bbdf72275dcf4d045b2cbd339b9e2b90eee7db3979e2854aa4"
+    },
+    {
+      "target": "/test/wolf3dorig/level_00/room_medium.w3l",
+      "bytes": 13814,
+      "source_sha256": "575992260ea12f063bf400c890ed99f1599813a6845461716fbc82b70ff13f5a"
+    },
+    {
+      "target": "/test/wolf3dorig/WPRUN.BIN",
+      "bytes": 338088,
+      "source_sha256": "58f9116061db3f906e0a5dc0f03fbdaab593a652ccbf5de5abf27bcb957c11b9"
+    },
+    {
+      "target": "/test/wolf3dorig/BENCH.VDP",
+      "bytes": 21852,
+      "source_sha256": "7490d81c2f1e6aed85142d9604a0cad9a3949c03ec236cc818d1c6a339602463"
+    },
+    {
+      "target": "/test/wolf3dorig/WOLFRUN.ID",
+      "bytes": 20,
+      "source_sha256": "c61bdd7359bd4a4e4dbd01672672cbec16ad30d3ee83ed3139cc6774707ecbdd"
+    },
+    {
+      "target": "/test/wolf3dorig/WPRUN.BIN",
+      "bytes": 322029,
+      "source_sha256": "d70e47961a8dee4914a59271fd4cc6862a2cfbab2d1411b619f6cafb71948db1"
+    },
+    {
+      "target": "/test/wolf3dorig/BENCH.VDP",
+      "bytes": 22460,
+      "source_sha256": "8a269d0801c4093eaaf82b19cca5767bf8e69f95fc0c666f18dad76493dbea22"
+    },
+    {
+      "target": "/test/wolf3dorig/WOLFRUN.ID",
+      "bytes": 20,
+      "source_sha256": "6a06a8d4a48692eea1e71ca4923f60f6d9037884de6afcb915cf6160e2017eac"
+    },
+    {
+      "target": "/test/wolf3dorig/BENCH.VDP",
+      "bytes": 21196,
+      "source_sha256": "0f1172c8248c308231a000ba7e45e8bc0ed850e157db7b017cd5baf799a4c1c9"
+    },
+    {
+      "target": "/test/wolf3dorig/WOLFRUN.ID",
+      "bytes": 20,
+      "source_sha256": "7bb41df08d06692d2c12ad5d492b1758b70bd001f8e3025f1f5a856861013a6a"
+    },
+    {
+      "target": "/test/wolf3dorig/BENCH.VDP",
+      "bytes": 21168,
+      "source_sha256": "072b8ceb9ec1a2f7b15f3f3d690983efc83f23255500804948de81b5cea35524"
+    },
+    {
+      "target": "/test/wolf3dorig/WOLFRUN.ID",
+      "bytes": 20,
+      "source_sha256": "fae700c0a9076c6364549c1d69868cb40eb04c851290d108a48238d89642023a"
+    },
+    {
+      "target": "/test/wolf3dorig/WOLFRUN.ID",
+      "bytes": 20,
+      "source_sha256": "e346657547663730b8efe093b08362d6a150c81841fa35539752005098b0e6e7"
+    },
+    {
+      "target": "/test/wolf3dorig/BENCH.VDP",
+      "bytes": 21196,
+      "source_sha256": "0f1172c8248c308231a000ba7e45e8bc0ed850e157db7b017cd5baf799a4c1c9"
+    },
+    {
+      "target": "/test/wolf3dorig/WOLFRUN.ID",
+      "bytes": 20,
+      "source_sha256": "fd3a3632df4468ec284e5bd18c7d9fbe6abf540eee464825b3744539d2c6658a"
+    }
+  ],
+  "handback": {
+    "working_legacy_cli": true,
+    "keyboard": {
+      "protocol": 1,
+      "boot": 1282835428,
+      "session": 1681142793,
+      "sequence": 3,
+      "emitted": 18,
+      "accepted": 18,
+      "discarded": 0,
+      "pending": 0,
+      "held": 0,
+      "locale": 1,
+      "ready": true,
+      "physical_neutral": true,
+      "caps": false,
+      "reason": 1
+    },
+    "listener_offline": true,
+    "staged_transfer_idle": true,
+    "serial_handles_free": true,
+    "production_restores": [
+      "mainboard"
+    ],
+    "production_mainboard_slot": 0
+  },
+  "restoration": {
+    "slot": 0,
+    "address": "0x10000",
+    "bytes": 1117392,
+    "sha256": "1698d5ce5ddb441279feb07198753ce99b242552c0d1245c71a00f67336422b2",
+    "partition_table_sha256": "f3134b747fef242287f33aa0be8a5008958132e0c7611f5bc5bb917c02c9e397",
+    "ota_selector_sha256": "06a1c7aa15beb0c22794d4413ee54444c33ff572db4e41115379026f392864db",
+    "verification_method": "usb-flash-md5",
+    "expected_flash_md5": "87ef387918720f2ac82b2ffb0a4f496a",
+    "target_flash_md5": "87ef387918720f2ac82b2ffb0a4f496a",
+    "component": "native_vdp",
+    "selection": "restore",
+    "method": "agon-flash-v1.9",
+    "verified_extent_sha256": "1698d5ce5ddb441279feb07198753ce99b242552c0d1245c71a00f67336422b2",
+    "verified_extent_bytes": 1117392,
+    "boot_cli_ready": true,
+    "mos_boot": 1282835428,
+    "companions": {
+      "p4_app_sha256": "9d3236e7a606a03f2ed757bad4e0533f1c2dfc1109b3525c777c39a6db61b02e",
+      "emos_rom_sha256": "2b25df28b964535027dee018f51ef1205ce7c5905c739b85944be3367dced8f4"
+    },
+    "verified_epoch": 1796333194.7528927,
+    "verification_receipt": "/Agon/mystuff/Wolf3dOrig/agonport/build/olimex-batch.sHbXFMXm/wolf-batch-dec03-r03/evidence/wolf-a2/restore-mainboard/independent-verification.json",
+    "status": "verified-standard",
+    "custody": {
+      "lease": {
+        "owner": "01a1a67f-c3b5-76a2-9eef-66047be3dea3",
+        "grant_id": "e6f3f9e2e9df4d5c84c8d177e1d6304a"
+      },
+      "mainboard": "10:06:1c:0b:46:e0"
+    }
+  },
+  "scheduler_checkin": "accepted"
+}

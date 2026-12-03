@@ -24,10 +24,10 @@ preparation, staging, scoring and handback. VDPlet owns the provider pin.
   the bitmap path. VDPlet verified the two exact retained plot modules and
   the presentation regression. The operator readiness check passed.
 
-- VDPL-063-WOLF-OLIMEX-04 [ ] Run the guarded series under the granted
+- VDPL-063-WOLF-OLIMEX-04 [x] Run the guarded series under the granted
   slot. Score each arm before starting the next. Preserve the first
   failure and follow the commissioned stop procedure. Restore production,
-  verify handback, check in and publish the comparison.
+  verify handback, check in and publish the comparison. Completed. See the results below.
 
 ## Work and measurements
 
@@ -72,3 +72,38 @@ before preflight, staging and dispatch. The withdrawn packet failed the
 new offline check, and all eight regenerated packets passed with the
 current shared record. The original failure and recovery remain in the
 first attempt's evidence directory.
+
+## Olimex results
+
+All eight arms completed on December 3 on shared app `5cd90c56`.
+The bench returned to production VDPlet v0.1.4-alpha on app0.
+MOS responded, the listener and transfer worker were idle, and serial
+handles were free. The scheduler released Wolf's reservation.
+[Scores, report hashes and transfer receipts](WOLF-OLIMEX-RESULT.json)
+
+| Test | Baseline | Candidate | Result |
+| --- | ---: | ---: | --- |
+| Blocking C3 vs. nonblocking presentation | 30.05724 latch FPS | 30.05724 latch FPS | Both presented 600 ordered pages. Median and p95 latch intervals were 33.270 ms. Maximum input-service gap went from 29 to 26 ms. |
+| Per-frame weapon scaling vs. pre-scaled ordinary plotting | 21.32 completed FPS | 24.63 completed FPS | +15.5% across the measured window. Excluding SD logging, 21.86 to 25.34 FPS (+15.9%). |
+| Stock VDU vs. direct bitmap API, forward pair | 18.00 completed FPS | 18.06 completed FPS | +0.33% across the window. |
+| Stock VDU vs. direct bitmap API, reverse pair | 18.16 completed FPS | 18.20 completed FPS | +0.22% across the window. |
+
+Weapon and bitmap run scores measure completed render fences. The
+presentation pair measures hardware latch timestamps. The six weapon
+runs consumed the same 1,152 inputs and 1,975 simulation steps and
+ended at the same pose and kill count. The direct bitmap comparison
+kept the 50 ms median and 51 ms p95 in all four runs after excluding
+logging. Its small pair differences are below the drift between the
+two stock controls. The cropped-weapon win is from one matched
+full-game pair on the controlled wall/door-bypass replay.
+
+The second staging attempt's zero-byte `ROOM.CFG` write completed
+using four UART control records. The commissioned runner rejected
+the `empty-control` receipt. Before the completed series, the
+operator verified the file metadata and original terminal proof,
+reconciled the shared staging receipt, exited the listener, and
+verified the recovery handback. The completed series reused
+`ROOM.CFG` and preserved Wolf's 67 baseline files. It uploaded
+1,790,889 fixture bytes and 1,171,664 firmware bytes. The second
+typed arm reused the executable, assets and module and uploaded
+only a new 20-byte run tag.
