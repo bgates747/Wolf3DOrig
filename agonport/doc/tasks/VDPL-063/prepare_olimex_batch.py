@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import secrets
 
 
@@ -40,7 +41,7 @@ def inputs(fixture):
     }
 
 
-def prepare(out, sources, firmware_manifest, *, typed):
+def prepare(out, sources, firmware_manifest, config, *, typed):
     manifest = read(firmware_manifest)
     current = VDPLET / "build/dev-target"
     app_name = manifest["selected_app"]
@@ -65,8 +66,13 @@ def prepare(out, sources, firmware_manifest, *, typed):
     if len(common) != 67:
         raise ValueError("Expected the complete baseline inventory")
     card = read(BENCH / "production/olimex-sd-firmware.json")
-    preserve = read(BUILD / "demo-events-r01/job-v040.json")["preserve"]
-    preserve["/emos/sdserve.bin"] = card["tools"]["/emos/sdserve.bin"]["sha256"]
+    startup = read(Path(read(config)["inventory"]))["components"]["startup_sha256"]
+    if not re.fullmatch(r"[0-9a-f]{64}", startup):
+        raise ValueError("Commissioned inventory lacks a valid startup hash")
+    preserve = {
+        "/autoexec.txt": startup,
+        "/emos/sdserve.bin": card["tools"]["/emos/sdserve.bin"]["sha256"],
+    }
 
     actual95 = read(HERE.parent / "WOLF-PERF-022/results/actual95/kit.json")
     room_cfg = actual95["stage"]["wolf3d.cfg"]
@@ -129,7 +135,8 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path, help="Fresh directory with a bench namespace as its name")
     parser.add_argument("--sources", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--config", type=Path, required=True, help="Commissioned bench config")
     parser.add_argument("--typed", action="store_true", help="Include the released bitmap ABI arms")
     args = parser.parse_args()
     args.output.mkdir()
-    prepare(args.output, args.sources, args.manifest, typed=args.typed)
+    prepare(args.output, args.sources, args.manifest, args.config, typed=args.typed)

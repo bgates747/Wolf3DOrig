@@ -60,3 +60,15 @@ The first stage previews 1,045,352 fixture bytes across eight uploads.
 The seven later stages preview 768,109 additional bytes altogether.
 The first install also stages the 1,171,664-byte provisional app if
 needed. The preview retains every existing path in the 67-file receipt.
+
+## December 3 startup pin recovery
+
+The first attempt stopped before payload staging because its copied
+`/autoexec.txt` hash was stale. The operator exited the retained listener
+and completed the commissioned recovery under the same grant. Packet
+generation now reads `components.startup_sha256` from the inventory named
+by the bench config. The guard compares the job's value to that record
+before preflight, staging and dispatch. The withdrawn packet failed the
+new offline check, and all eight regenerated packets passed with the
+current shared record. The original failure and recovery remain in the
+first attempt's evidence directory.

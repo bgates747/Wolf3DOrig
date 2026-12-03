@@ -16,13 +16,20 @@ def main():
     parser.add_argument("--pinned-manifest", required=True, type=Path)
     parser.add_argument("--job", required=True, type=Path)
     parser.add_argument("--sha256", required=True, help="SHA-256 of the job or template")
+    parser.add_argument("--config", type=Path, help="Commissioned bench config")
     args = parser.parse_args()
 
     try:
         raw = args.job.read_bytes()
         if hashlib.sha256(raw).hexdigest() != args.sha256:
             raise ValueError("Job differs from the supplied SHA-256")
-        selection = json.loads(raw)["firmware"]["mainboard"]
+        job = json.loads(raw)
+        if args.config:
+            inventory = Path(json.loads(args.config.read_text())["inventory"])
+            startup = json.loads(inventory.read_text())["components"]["startup_sha256"]
+            if job["preserve"]["/autoexec.txt"] != startup:
+                raise ValueError("Frozen /autoexec.txt hash differs from the commissioned inventory")
+        selection = job["firmware"]["mainboard"]
         if selection["method"] != "agon-flash":
             raise ValueError("Expected the commissioned Agon FLASH app selection")
         app = selection["candidate_app"]
