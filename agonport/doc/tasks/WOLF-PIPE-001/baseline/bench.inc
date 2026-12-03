@@ -338,10 +338,6 @@ rp_read:
 @word:
     ld hl,(rp_offset)
     ld (rp_read_offset),hl
-    ld hl,(w3d_vdplet_handle)
-    ld (rp_read_handle),hl
-    ld a,RP_TRACE_BUFFER & 0ffh
-    ld (rp_read_buffer),a
     ld a,W3D_VDPL_REPLY_VALUE
     ld hl,rp_read_tag
     call w3d_vdplet_arm_request
@@ -375,8 +371,8 @@ rp_read_packet: db 23,0,0d8h
     dw 12
     db 1,5
 rp_read_tag: dw 0
-rp_read_handle: dw 0
-rp_read_buffer: dw RP_TRACE_BUFFER
+    db 1,0                       ; reply flag, reserved byte
+    dw RP_TRACE_BUFFER           ; READ16 addresses a buffer, not a module
 rp_read_offset: db 0,0,0,0
 rp_read_packet_end:
 

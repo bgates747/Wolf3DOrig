@@ -343,3 +343,27 @@ rendered pages. Use the exact original 30 Hz guest and renderer module
 for the four trace-off/on arms, with the successful light check retained
 as separate evidence. Reuse the managed root and stage the four-arm
 retry under a fresh receipt series. The gameplay pipeline is unchanged.
+
+### READ16 correction and fresh draw timing run
+
+In the first gameplay series, the trace-off arm recorded 313 displayed
+page changes over 15.487116 seconds, or 20.2103 visible FPS, and completed
+255 native renders. That window includes the death effect. The following
+timing arm reported `VDPL ERROR op=5 status=1` and returned to MOS before
+creating a timing report. The original failure and successful control are
+retained under `agonport/build/pipe-baseline-dec03/wolf-pipe-baseline-r02`.
+Smith authorized recovery, the READ16 correction and another timing run.
+The original lease recovered production app0, passed the normal handback
+and was released.
+
+The guest sent the loaded module handle in the D8 request's flags and
+reserved bytes. Handle 2 fails the shared provider's argument check.
+READ16 addresses a buffer ID and byte offset. It has no module handle.
+The [fixture readout](baseline/bench.inc) now sets flags 1 and reserved 0
+and leaves all updates to the tag and offset fields. Compiler generation
+1470 verified the linked 17-byte request, header rejection of the old
+handle-2 request, and guest RAM storage. This changes only the post-drain
+readout. The same module, 30 Hz simulation and C3 path apply throughout
+the four-arm retry. All packets passed offline preflight and use the
+managed Wolf root with fresh evidence under
+`agonport/build/pipe-baseline-dec03/wolf-pipe-baseline-r03`.
