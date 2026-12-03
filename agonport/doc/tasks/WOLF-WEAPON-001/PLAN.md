@@ -81,7 +81,7 @@ Cover both the per-frame scaler and the pre-scaled ordinary bitmap plot.
 The 600-pose rotating-room result remains the separate scripted reference.
 [Completed full-game and room runs](../VDPL-063/WOLF-OLIMEX.md#olimex-results)
 
-- WOLF-WEAPON-001-06 [ ] Prepare the fixture-only presentation change.
+- WOLF-WEAPON-001-06 [x] Prepare the fixture-only presentation change.
   Keep C3 plus the ordered fence in the controls. In the nonblocking
   variant, acquire a writable page before normal gameplay drawing,
   submit it after draw completion and lease release, and service the
@@ -89,7 +89,7 @@ The 600-pose rotating-room result remains the separate scripted reference.
   retires. Use the existing two-page, one-pending contract.
   [Presentation wire contract](/Agon/mystuff/agon-vdplet/docs/tasks/VDPL-063/NONBLOCKING-PRESENT.md)
 
-- WOLF-WEAPON-001-07 [ ] Qualify the assembled guests offline. Test pending
+- WOLF-WEAPON-001-07 [x] Qualify the assembled guests offline. Test pending
   retirement, writable-page refusal, repeated polls, final drain and MOS
   exit. Check ownership at any startup, special effect, or mode change
   that performs its own drawing or flip. Preserve those transitions and
@@ -106,3 +106,31 @@ The 600-pose rotating-room result remains the separate scripted reference.
   restore and handback, check in and publish the results.
   [Shared target](/Agon/mystuff/agon-vdplet/docs/DEV-TARGET.md)
   [Olimex bench guide](/Agon/mystuff/agon-extender/docs/operations/olimex-bench/README.md)
+
+### Four-arm fixture preparation
+
+Execution contract `665ceabdfc5a146a1f8d554bc41d0f229bb227dd`. The
+[fixture overlay](nonblocking/prepare.py) produces one common guest from
+the retained blocking test source. It keeps the original path for initial
+draw, death effects, respawn and teardown. All four arms use the same
+direct SFX transport so a buffered audio procedure cannot invalidate a
+pending display session. Ordinary nonblocking frames retain their render
+owner through retirement. Both presentation paths sample the same
+row-zero latch observer. The added tagged traffic contributes to the
+measured timing, so the earlier two-arm FPS is a separate reference.
+
+Compiler lease 1464 assembled the guest and verified the linked request
+bytes, package and record storage, and reserved RAM bound. Guest SHA-256
+`9153ac9d9c273c386fe52040f0e06b02cdb695253e95aa145bea14d0c7d68744`.
+Six retained offline presentation tests passed, including busy admission,
+delayed retirement and the final displayed frame in the model. The
+[decoder](nonblocking/score.py) joined synthetic latches to both retained
+full-game profiles and rejected truncated or stale reports. Full-game
+execution with this guest remains part of the physical run.
+
+All four contract 1 packets passed current commissioned preflight and
+the shared target guard. Their host evidence is under
+`agonport/build/weapon-present-r01/wolf-weapon-nbp-r01`. Each independent
+preview reused 73 of 76 staged files. Actual staging reuses the common
+guest after the first arm. The run order is scaled/blocking,
+cropped/blocking, cropped/nonblocking, scaled/nonblocking.
