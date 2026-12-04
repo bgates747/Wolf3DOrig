@@ -367,3 +367,47 @@ readout. The same module, 30 Hz simulation and C3 path apply throughout
 the four-arm retry. All packets passed offline preflight and use the
 managed Wolf root with fresh evidence under
 `agonport/build/pipe-baseline-dec03/wolf-pipe-baseline-r03`.
+
+### Verified uncapped gameplay baseline
+
+The corrected READ16 request returned all native measurements. All four
+Olimex arms ran through physics step 420 and reached the same final
+player pose and kill count. The first three warm-up boundaries were 60,
+61 and 60 steps, with the final control also starting at 60. Simulation
+was 30 Hz, render admission was uncapped, and the stock C3 path stayed
+in use. The benchmark exercises gameplay with normal collision rules.
+Each run lasted about 15.5 seconds between DMA endpoint stamps.
+[Scores and evidence pins](baseline/RESULT.json)
+
+| Arm | Visible page changes | Visible FPS | VDP draw mean / median / p95 / max |
+| --- | ---: | ---: | ---: |
+| Trace off 1 | 313 | 20.17 | — |
+| Trace on 1 | 304 | 19.61 | 38.06 / 32.34 / 86.87 / 92.18 ms |
+| Trace on 2 | 302 | 19.44 | 38.27 / 32.48 / 86.97 / 92.12 ms |
+| Trace off 2 | 307 | 19.93 | — |
+
+The trace-on arms delivered about 3% fewer changes per second than
+the trace-off controls. Use trace-off for headline visible FPS. No
+measurement-only wire requests or file writes ran inside any timed window.
+The visible count includes the death-fizzle page changes. These endpoints
+provide aggregate FPS, with no per-refresh distribution or presentation
+cutoff margin.
+
+The VDP brackets the direct renderer from background fill through the
+final palette write. These are elapsed CCOUNT values on the same core,
+converted at the firmware's nominal 240 MHz. They include synchronous
+renderer resource calls and any preemption within the bracket. They
+exclude guest work, page setup that precedes the render call, and the
+flip. Combined, the 492 draw samples had a 32.36 ms median and 38.17 ms
+mean. Of those, 184 exceeded the 33.27 ms two-refresh budget and 60
+exceeded 50 ms. The trace includes 26 special whole-scene draws, so at
+least 34 ordinary draws also exceeded 50 ms. These data show that the
+slow draw cost itself must come down for steadier 30 Hz on this workload.
+The aggregate recorder cannot attribute that cost to a particular scene
+or renderer pass.
+
+The four fixture uploads were 314,845, 20, 20 and 20 bytes. Production
+VDPlet app0 was restored, verified and booted to MOS. The scheduler
+released the reservation after confirming handback. This completes the
+requested baseline tranche. Pipeline overlap and faster physics remain
+open for review.

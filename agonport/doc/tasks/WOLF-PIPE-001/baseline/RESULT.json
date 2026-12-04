@@ -1,0 +1,174 @@
+{
+  "plan": "f3bfc139c348ab45b32b6be6c9e72498a10a30da",
+  "guest_sha256": "a79f3ef95e78d04247d4eb0c7770af5865bdaa3d3ca37a9b45e92ee50573e8c8",
+  "module_sha256": "2820e25732fa3a4d52f64d8a6e3a4c1f113336be1008c555637304ee43c45512",
+  "shared_manifest_sha256": "8e1424c69c0039ff40646e63396cc855bda9862e9af6ead9a1381ffc7ac4c311",
+  "fixture_evidence": "agonport/build/pipe-baseline-dec03/wolf-pipe-baseline-r03/evidence",
+  "flip_calibration": {
+    "sha256": "57b2bef9ca664cddbe350ff5d6eb0fc6699d4bab4cfad53655c5b960905157b9",
+    "dma": {
+      "serial_start": 2,
+      "serial_end": 602,
+      "latches": 600,
+      "timestamp_start_us": 60737073,
+      "timestamp_end_us": 70784569,
+      "elapsed_us": 10047496,
+      "visible_fps": 59.71637112371082
+    },
+    "guest_issue_prt_ms": 9979,
+    "guest_tail_prt_ms": 52,
+    "guest_issue_mos_units": 1200,
+    "within_c3_sender_prt_ms": {
+      "total": 16,
+      "median": 0.0,
+      "max": 1
+    },
+    "between_c3_sends_prt_ms": {
+      "total": 9949,
+      "median": 17,
+      "max": 17
+    },
+    "mos_units_between_sends": {
+      "median": 2,
+      "max": 2
+    }
+  },
+  "run_order": [
+    "control-1",
+    "trace-1",
+    "trace-2",
+    "control-2"
+  ],
+  "arms": {
+    "control-1": {
+      "raw_sha256": "1197cdc2ad7524aedd672edaa3f4accfdce8a47a48375361aacec23fbbad3e3e",
+      "dma": {
+        "first_serial": 38,
+        "last_serial": 351,
+        "first_us": 65002007,
+        "last_us": 80522393,
+        "interval_us": 15520386,
+        "changed_pages": 313,
+        "visible_fps": 20.16702419643429
+      },
+      "completed_draws": 253,
+      "special_draws": 13,
+      "flip_submissions": 313,
+      "first_physics_step": 60,
+      "last_physics_step": 420,
+      "final_pose_x_y_heading_kills": [
+        2062560,
+        3688676,
+        4,
+        0
+      ],
+      "nominal_cpu_hz": null,
+      "native_core": null,
+      "draw_ms_at_nominal_cpu": null,
+      "stage_fixture_bytes": 314845
+    },
+    "trace-1": {
+      "raw_sha256": "6d495658ea1262d9d42e4c8e1a50d1fd612ab150ad3ac2d92ba7f241d32e73e8",
+      "dma": {
+        "first_serial": 38,
+        "last_serial": 342,
+        "first_us": 160876709,
+        "last_us": 176380460,
+        "interval_us": 15503751,
+        "changed_pages": 304,
+        "visible_fps": 19.608158051557975
+      },
+      "completed_draws": 246,
+      "special_draws": 13,
+      "flip_submissions": 306,
+      "first_physics_step": 61,
+      "last_physics_step": 420,
+      "final_pose_x_y_heading_kills": [
+        2062560,
+        3688676,
+        4,
+        0
+      ],
+      "nominal_cpu_hz": 240000000,
+      "native_core": 52685,
+      "draw_ms_at_nominal_cpu": {
+        "mean": 38.06346033197832,
+        "median": 32.336785416666665,
+        "p95": 86.874528125,
+        "max": 92.17810833333333
+      },
+      "draw_samples_over_33_27_ms": 88,
+      "draw_samples_over_50_ms": 30,
+      "stage_fixture_bytes": 20
+    },
+    "trace-2": {
+      "raw_sha256": "c26c7a779aac11a0a1369b473a693f7d5e599587e7777717c225de471b754473",
+      "dma": {
+        "first_serial": 37,
+        "last_serial": 339,
+        "first_us": 256097818,
+        "last_us": 271634839,
+        "interval_us": 15537021,
+        "changed_pages": 302,
+        "visible_fps": 19.437445569520694
+      },
+      "completed_draws": 246,
+      "special_draws": 13,
+      "flip_submissions": 306,
+      "first_physics_step": 60,
+      "last_physics_step": 420,
+      "final_pose_x_y_heading_kills": [
+        2062560,
+        3688676,
+        4,
+        0
+      ],
+      "nominal_cpu_hz": 240000000,
+      "native_core": 52685,
+      "draw_ms_at_nominal_cpu": {
+        "mean": 38.27242776084011,
+        "median": 32.4820375,
+        "p95": 86.97060416666666,
+        "max": 92.12170833333333
+      },
+      "draw_samples_over_33_27_ms": 96,
+      "draw_samples_over_50_ms": 30,
+      "stage_fixture_bytes": 20
+    },
+    "control-2": {
+      "raw_sha256": "7c369c2e44bb99eb60329a95a4063eec41775e0dfb4b1bc865ff541c4348d045",
+      "dma": {
+        "first_serial": 37,
+        "last_serial": 344,
+        "first_us": 351970184,
+        "last_us": 367374125,
+        "interval_us": 15403941,
+        "changed_pages": 307,
+        "visible_fps": 19.929964675922868
+      },
+      "completed_draws": 249,
+      "special_draws": 12,
+      "flip_submissions": 309,
+      "first_physics_step": 60,
+      "last_physics_step": 420,
+      "final_pose_x_y_heading_kills": [
+        2062560,
+        3688676,
+        4,
+        0
+      ],
+      "nominal_cpu_hz": null,
+      "native_core": null,
+      "draw_ms_at_nominal_cpu": null,
+      "stage_fixture_bytes": 20
+    }
+  },
+  "handback": {
+    "production_app_sha256": "1698d5ce5ddb441279feb07198753ce99b242552c0d1245c71a00f67336422b2",
+    "restore_receipt_sha256": "77d9f11a1e2f39c85c4937daa090b1b36586a419711d5e7b7d42be2d1a56ce8f",
+    "handback_receipt_sha256": "dfa09e31d54a158c94c97ade3ef8b104fc5d48bf24402ddd361e52c703e7f390",
+    "grant_id": "3fc7d9f24f0149cdb878b9e4af2d776b",
+    "checkin_delivery_id": "wolf-pipe-baseline-dec03-r03-checkin",
+    "scheduler_released": true
+  }
+}
